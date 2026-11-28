@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05010c">
+<meta name="description" content="一棵由深紫与洋红星光组成的 3D 粒子圣诞树。Merry Christmas，愿这一树星光落进你温柔的梦里。">
+<meta property="og:title" content="Merry Christmas · 星愿圣诞树">
+<meta property="og:description" content="愿这一树星光，落进你温柔的梦里。">
+<title>Merry Christmas · 星愿圣诞树</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23fff7dc'/%3E%3Cstop offset='.35' stop-color='%23ffd27d'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 2l5 24 25 6-25 6-5 24-5-24-25-6 25-6z'/%3E%3C/svg%3E">
+<!--
+  Typefaces embedded as subsetted WOFF2:
+  Great Vibes (c) 2011 TypeSETit, LLC — SIL Open Font License 1.1
+  Ma Shan Zheng (c) 2016 The Ma Shan Zheng Project Authors — SIL Open Font License 1.1
+  https://openfontlicense.org
+-->
+<style>
+@font-face{
+  font-family:'Great Vibes';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(data:font/woff2;base64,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) format('woff2');
+}
+@font-face{
+  font-family:'Ma Shan Zheng';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(data:font/woff2;base64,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) format('woff2');
+}
+:root{
+  --ink:#030006;
+  --cream:#fff8e9;
+  --gold:#ffd899;
+  --rose:#ff9ad8;
+  --lilac:#ddc4ff;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --safe-top:max(1.4rem,env(safe-area-inset-top));
+  --safe-bottom:max(1.2rem,env(safe-area-inset-bottom));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  width:100%;height:100%;
+  background:var(--ink);
+  color-scheme:dark;
+}
+body{
+  width:100%;height:100%;margin:0;
+  overflow:hidden;
+  overscroll-behavior:none;
+  color:var(--cream);
+  background:var(--ink);
+  font-family:"Optima","Avenir Next","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;
+}
+.stage{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 104%,rgba(116,26,163,.30) 0%,rgba(58,12,96,.17) 38%,rgba(3,0,6,0) 72%),
+    radial-gradient(ellipse 45% 55% at 12% 16%,rgba(66,20,121,.20) 0%,rgba(3,0,6,0) 70%),
+    radial-gradient(ellipse 45% 50% at 91% 75%,rgba(146,24,102,.12) 0%,rgba(3,0,6,0) 72%),
+    linear-gradient(180deg,#020004 0%,#06010d 34%,#0b0218 64%,#040109 100%);
+}
+.backdrop{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.nebula{
+  position:absolute;
+  border-radius:50%;
+  will-change:transform,opacity;
+}
+.nebula-a{
+  width:78vmax;height:66vmax;
+  left:-20vmax;top:-22vmax;
+  background:radial-gradient(circle at 52% 50%,rgba(95,34,166,.20) 0%,rgba(80,28,138,.10) 34%,rgba(5,0,12,0) 68%);
+  animation:nebulaDrift 28s ease-in-out infinite alternate;
+}
+.nebula-b{
+  width:62vmax;height:55vmax;
+  right:-20vmax;top:26vh;
+  background:radial-gradient(circle at 45% 50%,rgba(172,32,122,.13) 0%,rgba(92,24,122,.07) 40%,rgba(5,0,12,0) 70%);
+  animation:nebulaDrift 36s ease-in-out -11s infinite alternate-reverse;
+}
+.tree-aura{
+  position:absolute;
+  left:47%;
+  top:57%;
+  width:min(88vw,1040px);
+  aspect-ratio:1 / 1.08;
+  transform:translate(-50%,-50%);
+  background:
+    radial-gradient(ellipse at 50% 56%,rgba(210,72,190,.12) 0%,rgba(128,46,192,.09) 30%,rgba(57,15,100,.05) 52%,rgba(5,0,12,0) 72%);
+  pointer-events:none;
+}
+.tree-aura::after{
+  content:"";
+  position:absolute;
+  left:50%;top:81%;
+  width:60%;height:14%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,rgba(255,125,215,.13) 0%,rgba(164,63,204,.07) 38%,rgba(5,0,12,0) 72%);
+  filter:blur(8px);
+}
+#starfield,#scene{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+#starfield{z-index:1;pointer-events:none}
+#scene{z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 2.2s ease .1s}
+#starfield{opacity:0;transition:opacity 2s ease}
+body.ready #starfield,body.ready #scene{opacity:1}
+.vignette{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 68% 62% at 47% 51%,rgba(3,0,7,0) 32%,rgba(2,0,5,.10) 64%,rgba(1,0,4,.54) 100%),
+    linear-gradient(180deg,rgba(2,0,4,.30) 0%,rgba(2,0,4,0) 22%,rgba(2,0,4,0) 76%,rgba(2,0,4,.34) 100%);
+}
+.grain{
+  position:absolute;
+  inset:-40%;
+  z-index:4;
+  pointer-events:none;
+  opacity:.036;
+  mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.greeting{
+  position:absolute;
+  z-index:6;
+  top:clamp(2.8rem,7.5vh,6.2rem);
+  right:clamp(1.5rem,5.8vw,6.4rem);
+  width:min(42rem,47vw);
+  text-align:right;
+  pointer-events:none;
+  opacity:0;
+  transform:translate3d(0,24px,0);
+}
+body.ready .greeting{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  transition:opacity 1.8s ease .28s,transform 1.9s var(--ease-out) .25s;
+}
+.eyebrow{
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:.9rem;
+  color:rgba(255,222,177,.64);
+  font-size:clamp(8px,.66vw,10px);
+  font-weight:400;
+  letter-spacing:.44em;
+  line-height:1.6;
+  text-transform:uppercase;
+  text-shadow:0 0 18px rgba(255,167,217,.22);
+}
+.eyebrow-line{
+  width:clamp(22px,2.6vw,42px);
+  height:1px;
+  background:linear-gradient(90deg,rgba(255,212,154,0),rgba(255,222,179,.64));
+}
+.merry{
+  margin:clamp(.45rem,1.2vh,.9rem) 0 0;
+  font-family:"Great Vibes","Segoe Script","Snell Roundhand","Brush Script MT",cursive;
+  font-weight:400;
+  font-size:clamp(62px,min(7.35vw,11vh),102px);
+  line-height:.8;
+  letter-spacing:.005em;
+  color:#ffedcc;
+  font-feature-settings:"kern" 1,"liga" 1;
+  filter:drop-shadow(0 0 26px rgba(255,151,215,.18)) drop-shadow(0 10px 28px rgba(0,0,0,.24));
+}
+.merry span{display:block}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .merry span{
+    background-image:linear-gradient(112deg,#fff9ea 2%,#ffe7b2 29%,#ffca87 50%,#ffa0da 77%,#efc8ff 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+  .merry span:last-child{
+    background-image:linear-gradient(112deg,#fff7e6 0%,#ffe1a7 25%,#ffc786 47%,#ff9bd6 76%,#eec6ff 100%);
+  }
+}
+.rule{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:.65rem;
+  margin:clamp(.75rem,1.5vh,1.15rem) 0 0;
+  height:10px;
+}
+.rule-line{
+  height:1px;
+  width:clamp(56px,7.2vw,118px);
+  background:linear-gradient(90deg,rgba(255,211,151,0),rgba(255,218,168,.56));
+}
+.rule-line.short{width:clamp(14px,1.8vw,28px);opacity:.65}
+.rule-star{
+  color:rgba(255,222,177,.86);
+  font-size:8px;
+  line-height:1;
+  text-shadow:0 0 12px rgba(255,196,142,.6);
+  transform:translateY(-.5px);
+}
+.blessing{
+  margin:clamp(.85rem,1.9vh,1.35rem) 0 0;
+  font-family:"Ma Shan Zheng","STXingkai","KaiTi","Kaiti SC","STKaiti",serif;
+  font-weight:400;
+  font-size:clamp(19px,1.78vw,27px);
+  line-height:1.9;
+  letter-spacing:.12em;
+  color:#f6e2ff;
+  text-shadow:0 0 22px rgba(222,108,255,.26),0 2px 16px rgba(3,0,8,.6);
+}
+.blessing span{display:block}
+.blessing span:last-child{padding-right:.12em}
+.wish{
+  margin:clamp(.7rem,1.65vh,1.2rem) 0 0;
+  color:rgba(255,221,180,.58);
+  font-size:clamp(8.5px,.82vw,11px);
+  letter-spacing:.43em;
+  line-height:1.8;
+  text-transform:uppercase;
+  text-shadow:0 0 16px rgba(255,156,208,.16);
+}
+.wish i{
+  display:inline-block;
+  margin:0 .55em;
+  color:rgba(255,221,180,.40);
+  font-style:normal;
+  transform:translateY(-1px);
+}
+.signature{
+  position:absolute;
+  z-index:6;
+  left:clamp(1.3rem,4vw,4.5rem);
+  bottom:var(--safe-bottom);
+  margin:0;
+  color:rgba(255,232,199,.26);
+  font-size:9px;
+  letter-spacing:.38em;
+  line-height:1.6;
+  text-transform:uppercase;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(8px);
+}
+body.ready .signature{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 1.8s ease .85s,transform 1.8s var(--ease-out) .8s;
+}
+.hint{
+  position:absolute;
+  z-index:6;
+  left:50%;
+  bottom:calc(var(--safe-bottom) + .1rem);
+  margin:0;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:.72rem;
+  color:rgba(255,227,195,.32);
+  font-size:9px;
+  letter-spacing:.33em;
+  line-height:1.8;
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+}
+body.ready .hint{
+  opacity:1;
+  transition:opacity 2s ease 1.1s;
+}
+.hint::before,.hint::after{
+  content:"";
+  display:block;
+  width:clamp(16px,2vw,30px);
+  height:1px;
+  background:linear-gradient(90deg,rgba(255,219,174,0),rgba(255,219,174,.34));
+}
+.hint::after{transform:scaleX(-1)}
+.hint-narrow{display:none}
+.hint-dot{
+  color:rgba(255,211,153,.55);
+  font-size:10px;
+  transform:translateY(-.5px);
+}
+.webgl-error{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:12%;
+  transform:translateX(-50%);
+  max-width:min(86vw,40rem);
+  padding:.85rem 1.25rem;
+  border:1px solid rgba(255,216,166,.16);
+  border-radius:999px;
+  background:rgba(10,2,18,.56);
+  color:rgba(255,232,217,.74);
+  font-size:11px;
+  letter-spacing:.06em;
+  line-height:1.8;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.webgl-error[hidden]{display:none}
+#loader{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2.1rem;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 52%,rgba(92,28,132,.22),rgba(3,0,7,0) 72%),
+    #030006;
+  transition:opacity .9s ease,visibility .9s ease;
+}
+body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
+.loader-star{
+  position:relative;
+  width:1px;
+  height:58px;
+  background:linear-gradient(180deg,rgba(255,223,173,0),rgba(255,235,202,.92) 48%,rgba(255,223,173,0));
+  filter:drop-shadow(0 0 9px rgba(255,189,138,.65));
+  animation:loaderPulse 2.2s ease-in-out infinite;
+}
+.loader-star::before{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:58px;height:1px;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,rgba(255,223,173,0),rgba(255,235,202,.92) 50%,rgba(255,223,173,0));
+}
+.loader-star::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:7px;height:7px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  border-radius:50%;
+  background:#fff9e8;
+  box-shadow:0 0 18px 4px rgba(255,171,218,.55);
+}
+.loader-copy{
+  margin:0;
+  color:rgba(255,225,192,.42);
+  font-size:8px;
+  letter-spacing:.52em;
+  line-height:1.8;
+  text-transform:uppercase;
+}
+.noscript{
+  position:fixed;
+  z-index:30;
+  inset:auto 1rem 1rem;
+  margin:auto;
+  text-align:center;
+  color:rgba(255,236,214,.62);
+  font-size:12px;
+  line-height:1.8;
+}
+@keyframes loaderPulse{
+  0%,100%{opacity:.52;transform:scale(.92)}
+  50%{opacity:1;transform:scale(1.04)}
+}
+@keyframes nebulaDrift{
+  0%{transform:translate3d(-1.5%,-1%,0) scale(1);opacity:.72}
+  100%{transform:translate3d(2%,2.2%,0) scale(1.08);opacity:1}
+}
+@media (max-width:1100px){
+  .greeting{width:min(38rem,52vw);right:clamp(1.4rem,4.8vw,4rem)}
+  .merry{font-size:clamp(58px,min(7.2vw,10vh),88px)}
+  .blessing{font-size:clamp(18px,2vw,24px);letter-spacing:.08em}
+  .tree-aura{left:48%;width:94vw}
+}
+@media (max-width:860px){
+  .greeting{
+    top:calc(env(safe-area-inset-top) + 4.6vh);
+    right:6vw;
+    width:88vw;
+  }
+  .eyebrow{font-size:8px;letter-spacing:.31em;gap:.7rem}
+  .eyebrow-line{width:22px}
+  .merry{font-size:clamp(49px,14.6vw,72px);line-height:.82;margin-top:.35rem}
+  .rule{margin-top:.42rem;gap:.45rem}
+  .rule-line{width:52px}
+  .rule-line.short{width:15px}
+  .blessing{
+    margin-top:.55rem;
+    font-size:clamp(16px,4.35vw,20px);
+    line-height:1.76;
+    letter-spacing:.07em;
+  }
+  .wish{margin-top:.55rem;font-size:8px;letter-spacing:.3em}
+  .signature{display:none}
+  .hint{
+    bottom:calc(env(safe-area-inset-bottom) + .55rem);
+    font-size:8px;
+    letter-spacing:.2em;
+    gap:.55rem;
+  }
+  .hint::before,.hint::after{width:16px}
+  .hint-wide{display:none}
+  .hint-narrow{display:inline}
+  .tree-aura{left:50%;top:58%;width:128vw;max-width:760px}
+  .webgl-error{bottom:14%;font-size:10px;border-radius:1.2rem}
+}
+@media (max-height:620px) and (min-width:861px){
+  .greeting{top:max(1rem,3.2vh);right:5vw}
+  .merry{font-size:clamp(46px,7.2vh,70px)}
+  .blessing{font-size:clamp(15px,2.2vh,19px);line-height:1.65;margin-top:.55rem}
+  .wish{margin-top:.4rem}
+  .signature{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+  }
+  .greeting,.signature,.hint,#starfield,#scene{transition-duration:.001ms !important}
+  .greeting,.signature,.hint{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="backdrop" aria-hidden="true">
+    <span class="nebula nebula-a"></span>
+    <span class="nebula nebula-b"></span>
+    <span class="tree-aura"></span>
+  </div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="greeting" aria-label="Merry Christmas，圣诞祝福">
+    <p class="eyebrow"><span class="eyebrow-line"></span><span>A Little Starlight For You</span></p>
+    <h1 class="merry" aria-label="Merry Christmas"><span>Merry</span><span>Christmas</span></h1>
+    <div class="rule" aria-hidden="true">
+      <span class="rule-line"></span>
+      <span class="rule-star">✦</span>
+      <span class="rule-line short"></span>
+    </div>
+    <p class="blessing">愿这一树星光，<span>落进你温柔的梦里。</span></p>
+    <p class="wish">圣诞快乐<i>·</i>岁岁平安</p>
+  </header>
+
+  <p class="signature">Under the same stars</p>
+  <p class="hint"><span class="hint-dot">✦</span><span class="hint-copy"><span class="hint-wide">轻移光标</span><span class="hint-narrow">星河入梦</span></span><span>·</span>星光随行<span class="hint-dot">✦</span></p>
+  <p id="webgl-error" class="webgl-error" hidden>这片星空需要 WebGL 才能完全点亮。请换用较新的浏览器，或在设置中开启硬件加速。</p>
+
+  <div id="loader" aria-hidden="true">
+    <span class="loader-star"></span>
+    <p class="loader-copy">The stars are waking</p>
+  </div>
+</div>
+<noscript>
+  <style>
+    #loader{display:none!important}
+    .greeting,.signature,.hint{opacity:1!important;transform:none!important}
+    #starfield,#scene{display:none!important}
+  </style>
+  <p class="noscript">请启用 JavaScript，来看看这棵由星光组成的圣诞树。</p>
+</noscript>
+
+<script>
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const body = document.body;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = reducedQuery.matches;
+  const initialNarrow = window.innerWidth < 860;
+  const pointerTarget = { x: 0, y: 0 };
+  const pointer = { x: 0, y: 0 };
+  const webglError = document.getElementById('webgl-error');
+  let firstFrameDrawn = false;
+  let fontsReady = false;
+  let readyMarked = false;
+  let startedAt = performance.now();
+
+  function scheduleReady() {
+    if (readyMarked || !firstFrameDrawn || !fontsReady) return;
+    readyMarked = true;
+    const delay = Math.max(0, 760 - (performance.now() - startedAt));
+    window.setTimeout(() => body.classList.add('ready'), delay);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      fontsReady = true;
+      scheduleReady();
+    }).catch(() => {
+      fontsReady = true;
+      scheduleReady();
+    });
+  } else {
+    fontsReady = true;
+  }
+  window.setTimeout(() => {
+    fontsReady = true;
+    scheduleReady();
+  }, 2200);
+
+  window.addEventListener('error', (event) => {
+    if (!body.classList.contains('ready')) {
+      console.error(event.error || event.message);
+      firstFrameDrawn = true;
+      fontsReady = true;
+      scheduleReady();
+    }
+  });
+
+  window.addEventListener('pointermove', (event) => {
+    pointerTarget.x = clamp((event.clientX / Math.max(1, window.innerWidth)) * 2 - 1, -1, 1);
+    pointerTarget.y = clamp((event.clientY / Math.max(1, window.innerHeight)) * 2 - 1, -1, 1);
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => {
+    pointerTarget.x = 0;
+    pointerTarget.y = 0;
+  });
+  window.addEventListener('blur', () => {
+    pointerTarget.x = 0;
+    pointerTarget.y = 0;
+  });
+
+  function mulberry32(a) {
+    return function random() {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function hslToRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    let r, g, b;
+    if (s === 0) {
+      r = g = b = l;
+    } else {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      r = hue2rgb(p, q, h + 1 / 3);
+      g = hue2rgb(p, q, h);
+      b = hue2rgb(p, q, h - 1 / 3);
+    }
+    return [r, g, b];
+  }
+
+  function randomNormal(random) {
+    let u = 0;
+    let v = 0;
+    while (u === 0) u = random();
+    while (v === 0) v = random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Backdrop: a quiet field of stars, drifting only as much as it needs to.
+  // ---------------------------------------------------------------------------
+  function createStarfield() {
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return { resize() {}, draw() {} };
+
+    const random = mulberry32(0x51A1F13D);
+    const narrow = initialNarrow;
+    const starCount = narrow ? 168 : 286;
+    const palette = [
+      [255, 235, 202],
+      [219, 185, 255],
+      [193, 214, 255],
+      [255, 211, 151]
+    ];
+    const sprites = palette.map((rgb) => makeStarSprite(rgb));
+    const stars = [];
+
+    for (let i = 0; i < starCount; i++) {
+      const depth = 0.28 + Math.pow(random(), 1.8) * 0.72;
+      const big = random() > 0.935;
+      const size = big
+        ? (5.2 + random() * 9.5) * (0.72 + depth * 0.48)
+        : (1.25 + Math.pow(random(), 2.2) * 4.3) * (0.72 + depth * 0.48);
+      const toneRoll = random();
+      const tone = toneRoll < 0.48 ? 0 : toneRoll < 0.8 ? 1 : toneRoll < 0.95 ? 2 : 3;
+      stars.push({
+        x: random(),
+        y: random(),
+        depth,
+        size,
+        tone,
+        alpha: big ? 0.5 + random() * 0.46 : 0.16 + Math.pow(random(), 1.55) * 0.58,
+        phase: random() * TAU,
+        speed: 0.35 + random() * 1.65,
+        cross: big && random() > 0.28
+      });
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let shooting = null;
+    let nextShooting = 9 + random() * 12;
+
+    function makeStarSprite(rgb) {
+      const sprite = document.createElement('canvas');
+      sprite.width = 64;
+      sprite.height = 64;
+      const sctx = sprite.getContext('2d');
+      const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255,255,255,.98)');
+      grad.addColorStop(0.055, 'rgba(255,251,239,.96)');
+      grad.addColorStop(0.16, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},.88)`);
+      grad.addColorStop(0.34, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},.23)`);
+      grad.addColorStop(0.66, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},.035)`);
+      grad.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 64, 64);
+      return sprite;
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(width * dpr));
+      const h = Math.max(1, Math.round(height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    function updateShooting(time, dt) {
+      if (reducedMotion) return;
+      if (!shooting && time > nextShooting) {
+        const fromLeft = random() > 0.5;
+        const speed = 440 + random() * 380;
+        const angle = (22 + random() * 14) * Math.PI / 180;
+        shooting = {
+          x: width * (0.18 + random() * 0.64),
+          y: height * (0.08 + random() * 0.30),
+          vx: (fromLeft ? 1 : -1) * Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          age: 0,
+          life: 0.62 + random() * 0.5,
+          length: 90 + random() * 130
+        };
+        nextShooting = time + 12 + random() * 22;
+      }
+      if (!shooting) return;
+      shooting.age += dt;
+      shooting.x += shooting.vx * dt;
+      shooting.y += shooting.vy * dt;
+      if (shooting.age > shooting.life) shooting = null;
+    }
+
+    function drawShooting() {
+      if (!shooting) return;
+      const progress = shooting.age / shooting.life;
+      const fade = Math.sin(Math.PI * Math.min(1, progress)) * (1 - progress * 0.25);
+      const speed = Math.hypot(shooting.vx, shooting.vy) || 1;
+      const tailX = shooting.x - (shooting.vx / speed) * shooting.length;
+      const tailY = shooting.y - (shooting.vy / speed) * shooting.length;
+      const grad = ctx.createLinearGradient(shooting.x, shooting.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(255,241,214,${0.72 * fade})`);
+      grad.addColorStop(0.2, `rgba(255,198,223,${0.28 * fade})`);
+      grad.addColorStop(1, 'rgba(255,180,220,0)');
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.25;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(shooting.x, shooting.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+      const headSize = 17;
+      ctx.globalAlpha = 0.5 * fade;
+      ctx.drawImage(sprites[0], shooting.x - headSize / 2, shooting.y - headSize / 2, headSize, headSize);
+    }
+
+    function draw(time, dt) {
+      if (!width || !height) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 1;
+
+      const px = pointer.x;
+      const py = pointer.y;
+      const t = reducedMotion ? 1.7 : time;
+
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i];
+        const twinkle = 0.5 + 0.5 * Math.sin(t * star.speed + star.phase);
+        const glint = Math.pow(twinkle, 10);
+        let alpha = star.alpha * (0.50 + 0.50 * twinkle) + glint * 0.24;
+        alpha = clamp(alpha, 0, 1);
+        const x = star.x * width + px * star.depth * 17 + Math.sin(t * 0.045 + star.phase) * star.depth * 1.6;
+        const y = star.y * height + py * star.depth * 12 + Math.cos(t * 0.038 + star.phase) * star.depth * 1.3;
+        const size = star.size * (1 + glint * 1.15);
+        if (x < -30 || x > width + 30 || y < -30 || y > height + 30) continue;
+
+        if (star.cross && glint > 0.12) {
+          const reach = size * (2.1 + glint * 1.3);
+          ctx.globalAlpha = clamp(alpha * (0.12 + glint * 0.24), 0, 0.5);
+          ctx.strokeStyle = `rgba(${palette[star.tone].join(',')},.7)`;
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(x - reach, y);
+          ctx.lineTo(x + reach, y);
+          ctx.moveTo(x, y - reach);
+          ctx.lineTo(x, y + reach);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprites[star.tone], x - size / 2, y - size / 2, size, size);
+      }
+
+      updateShooting(t, Math.min(dt || 0.016, 0.05));
+      drawShooting();
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    resize();
+    return {
+      resize,
+      draw,
+      get count() { return stars.length; }
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // WebGL scene: a spiralling particle cone, tilted particle rings and one star.
+  // All motion lives in the vertex shaders; the CPU only updates a camera.
+  // ---------------------------------------------------------------------------
+  function createWebGLScene() {
+    const canvas = document.getElementById('scene');
+    const gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: false,
+      powerPreference: 'high-performance'
+    }) || canvas.getContext('experimental-webgl');
+    if (!gl) throw new Error('WebGL is not available');
+
+    const lowPower = initialNarrow || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    const counts = {
+      tree: lowPower ? 2600 : 3400,
+      veil: lowPower ? 440 : 680,
+      garland: lowPower ? 680 : 720,
+      ornaments: lowPower ? 110 : 160,
+      dust: lowPower ? 100 : 145,
+      mist: lowPower ? 36 : 52,
+      top: lowPower ? 46 : 56,
+      rings: lowPower ? [400, 430, 410, 450] : [820, 880, 840, 900]
+    };
+
+    const BASE_Y = -3.28;
+    const TREE_H = 6.55;
+    const TOP_Y = BASE_Y + TREE_H;
+    const BASE_R = 2.45;
+    const FOV = 40 * Math.PI / 180;
+    const STAR_Y = TOP_Y + 0.22;
+    const treeRandom = mulberry32(0xC0FFEE);
+    const ringRandom = mulberry32(0x91A2B3C4);
+
+    function pickTreeColor(h, random, internal) {
+      const roll = random();
+      let hue;
+      let sat;
+      let light;
+      let gold = false;
+      if (roll < 0.021 + h * 0.019) {
+        hue = 38 + random() * 10;
+        sat = 0.88 + random() * 0.11;
+        light = 0.61 + random() * 0.13;
+        gold = true;
+      } else if (roll < 0.053) {
+        hue = 47 + random() * 12;
+        sat = 0.25 + random() * 0.35;
+        light = 0.86 + random() * 0.08;
+      } else if (roll < 0.092) {
+        hue = 281 + random() * 16;
+        sat = 0.70 + random() * 0.24;
+        light = 0.79 + random() * 0.08;
+      } else if (roll < 0.38) {
+        hue = 264 + random() * 13;
+        sat = 0.78 + random() * 0.18;
+        light = 0.38 + random() * 0.11;
+      } else if (roll < 0.68) {
+        hue = 274 + random() * 13;
+        sat = 0.82 + random() * 0.16;
+        light = 0.49 + random() * 0.11;
+      } else if (roll < 0.9) {
+        hue = 310 + random() * 14;
+        sat = 0.83 + random() * 0.16;
+        light = 0.52 + random() * 0.10;
+      } else {
+        hue = 329 + random() * 10;
+        sat = 0.88 + random() * 0.11;
+        light = 0.63 + random() * 0.08;
+      }
+      if (internal) light *= 0.76;
+      return { rgb: hslToRgb(hue, sat, light), gold };
+    }
+
+    function treeEnvelope(h) {
+      return BASE_R * Math.pow(Math.max(0, 1 - h), 0.90);
+    }
+
+    function addTreePoint(out, x, y, z, rgb, alpha, size, phase, speed, kind) {
+      out.push(x, y, z, rgb[0], rgb[1], rgb[2], alpha, size, phase, speed, kind);
+    }
+
+    const treeData = [];
+    const ARMS = 8;
+    const TURNS = 3.0;
+    const perArm = Math.ceil(counts.tree / ARMS);
+    for (let i = 0; i < counts.tree; i++) {
+      const arm = i % ARMS;
+      const index = Math.floor(i / ARMS);
+      const u = Math.min(0.9995, (index + treeRandom() * 0.92) / perArm + arm * 0.028);
+      const h = Math.pow(u, 1.12);
+      const env = treeEnvelope(h) * (1 + 0.014 * Math.sin(h * 34 + arm * 0.71));
+      const shellRoll = treeRandom();
+      let shell;
+      let internal = false;
+      if (shellRoll < 0.12) {
+        shell = 0.35 + treeRandom() * 0.37;
+        internal = true;
+      } else if (shellRoll < 0.965) {
+        shell = 0.84 + treeRandom() * 0.155;
+      } else {
+        shell = 1.0 + treeRandom() * 0.05;
+      }
+      const theta = arm / ARMS * TAU + h * TURNS * TAU
+        + Math.sin(h * 15 + arm * 0.7) * 0.018
+        + (treeRandom() - 0.5) * 0.15;
+      const radius = env * shell;
+      const y = BASE_Y + h * TREE_H + (treeRandom() - 0.5) * 0.06;
+      const color = pickTreeColor(h, treeRandom, internal);
+      let alpha = internal ? 0.085 + treeRandom() * 0.16 : 0.20 + treeRandom() * 0.245;
+      if (shell > 1) alpha *= 0.78;
+      if (h > 0.93) alpha *= lerp(1, 0.52, (h - 0.93) / 0.07);
+      let size = internal ? 0.024 + treeRandom() * 0.027 : 0.031 + treeRandom() * 0.037;
+      let kind = 0;
+      if (color.gold && treeRandom() < 0.34) {
+        kind = 1;
+        size *= 1.24;
+        alpha *= 1.05;
+      }
+      if (treeRandom() < 0.021) {
+        kind = 2;
+        size *= 1.38;
+        alpha = Math.min(1, alpha * 1.12);
+      }
+      addTreePoint(
+        treeData,
+        Math.cos(theta) * radius,
+        y,
+        Math.sin(theta) * radius,
+        color.rgb,
+        clamp(alpha, 0, 1),
+        size,
+        treeRandom(),
+        0.3 + treeRandom() * 1.4,
+        kind
+      );
+    }
+
+    // A fine, barely-there veil fills the gaps between the spiral arms without
+    // turning the tree into a solid cone of light.
+    for (let i = 0; i < counts.veil; i++) {
+      const h = Math.pow(treeRandom(), 1.2);
+      const theta = treeRandom() * TAU + h * TURNS * TAU * 0.92;
+      const radius = treeEnvelope(h) * (0.46 + treeRandom() * 0.54);
+      const rgb = hslToRgb(268 + treeRandom() * 48, 0.76 + treeRandom() * 0.2, 0.46 + treeRandom() * 0.18);
+      addTreePoint(
+        treeData,
+        Math.cos(theta) * radius,
+        BASE_Y + h * TREE_H + (treeRandom() - 0.5) * 0.045,
+        Math.sin(theta) * radius,
+        rgb,
+        0.035 + treeRandom() * 0.085,
+        0.016 + treeRandom() * 0.023,
+        treeRandom(),
+        0.3 + treeRandom() * 1.2,
+        0
+      );
+    }
+
+    // Three bright ribbons trace the same spiral as the body and make the twist readable.
+    const strands = 3;
+    const perStrand = Math.ceil(counts.garland / strands);
+    for (let s = 0; s < strands; s++) {
+      for (let j = 0; j < perStrand; j++) {
+        const h = Math.min(0.998, (j + 0.25 + treeRandom() * 0.75) / perStrand + s * 0.036);
+        const theta = s / strands * TAU + h * TAU * TURNS + Math.sin(h * 9 + s) * 0.05 + (treeRandom() - 0.5) * 0.065;
+        const env = treeEnvelope(h);
+        const radius = env * (1.015 + (treeRandom() - 0.5) * 0.07);
+        const y = BASE_Y + h * TREE_H + (treeRandom() - 0.5) * 0.065;
+        const bead = treeRandom();
+        let rgb;
+        let kind = 0;
+        let size = 0.045 + treeRandom() * 0.030;
+        let alpha = 0.48 + treeRandom() * 0.24;
+        if (bead < 0.13) {
+          rgb = hslToRgb(39 + treeRandom() * 10, 0.86 + treeRandom() * 0.12, 0.64 + treeRandom() * 0.13);
+          kind = treeRandom() < 0.55 ? 1 : 0;
+          size *= 1.18;
+        } else if (bead < 0.19) {
+          rgb = hslToRgb(48 + treeRandom() * 10, 0.32 + treeRandom() * 0.28, 0.86 + treeRandom() * 0.08);
+          kind = 1;
+        } else if (bead < 0.82) {
+          rgb = hslToRgb(308 + treeRandom() * 18, 0.86 + treeRandom() * 0.13, 0.63 + treeRandom() * 0.11);
+        } else {
+          rgb = hslToRgb(273 + treeRandom() * 12, 0.78 + treeRandom() * 0.18, 0.68 + treeRandom() * 0.10);
+        }
+        if (j % 43 === 0) {
+          kind = 2;
+          size *= 1.50;
+          alpha = Math.min(1, alpha + 0.10);
+        }
+        if (h > 0.93) alpha *= 0.64;
+        addTreePoint(
+          treeData,
+          Math.cos(theta) * radius,
+          y,
+          Math.sin(theta) * radius,
+          rgb,
+          alpha,
+          size,
+          treeRandom(),
+          0.36 + treeRandom() * 1.45,
+          kind
+        );
+      }
+    }
+
+    for (let i = 0; i < counts.ornaments; i++) {
+      const h = Math.pow(treeRandom(), 0.92);
+      const theta = treeRandom() * TAU;
+      const radius = treeEnvelope(h) * (0.93 + treeRandom() * 0.11);
+      const y = BASE_Y + h * TREE_H + (treeRandom() - 0.5) * 0.08;
+      const roll = treeRandom();
+      let rgb;
+      if (roll < 0.45) {
+        rgb = hslToRgb(40 + treeRandom() * 9, 0.90 + treeRandom() * 0.09, 0.64 + treeRandom() * 0.11);
+      } else if (roll < 0.63) {
+        rgb = hslToRgb(48 + treeRandom() * 10, 0.25 + treeRandom() * 0.32, 0.88 + treeRandom() * 0.07);
+      } else if (roll < 0.9) {
+        rgb = hslToRgb(326 + treeRandom() * 10, 0.90 + treeRandom() * 0.09, 0.62 + treeRandom() * 0.10);
+      } else {
+        rgb = hslToRgb(277 + treeRandom() * 10, 0.8 + treeRandom() * 0.17, 0.74 + treeRandom() * 0.08);
+      }
+      addTreePoint(
+        treeData,
+        Math.cos(theta) * radius,
+        y,
+        Math.sin(theta) * radius,
+        rgb,
+        0.62 + treeRandom() * 0.32,
+        0.072 + treeRandom() * 0.062,
+        treeRandom(),
+        0.4 + treeRandom() * 1.5,
+        2
+      );
+    }
+
+    // A little knot of warm light where the star meets the tree.
+    for (let i = 0; i < counts.top; i++) {
+      const h = 0.925 + treeRandom() * 0.075;
+      const theta = treeRandom() * TAU;
+      const radius = treeEnvelope(h) * treeRandom() * 0.95;
+      const rgb = treeRandom() < 0.62
+        ? hslToRgb(42 + treeRandom() * 11, 0.54 + treeRandom() * 0.4, 0.73 + treeRandom() * 0.17)
+        : hslToRgb(304 + treeRandom() * 22, 0.74 + treeRandom() * 0.24, 0.7 + treeRandom() * 0.13);
+      addTreePoint(
+        treeData,
+        Math.cos(theta) * radius,
+        BASE_Y + h * TREE_H,
+        Math.sin(theta) * radius,
+        rgb,
+        0.38 + treeRandom() * 0.32,
+        0.022 + treeRandom() * 0.04,
+        treeRandom(),
+        0.8 + treeRandom() * 1.4,
+        treeRandom() < 0.24 ? 2 : 0
+      );
+    }
+
+    // Small glints suspended around the silhouette.
+    for (let i = 0; i < counts.dust; i++) {
+      const theta = treeRandom() * TAU;
+      const y = BASE_Y + treeRandom() * (TREE_H + 0.6);
+      const radius = 2.35 + Math.pow(treeRandom(), 0.8) * 2.8;
+      const gold = treeRandom() < 0.45;
+      const rgb = gold
+        ? hslToRgb(41 + treeRandom() * 9, 0.72 + treeRandom() * 0.2, 0.66 + treeRandom() * 0.12)
+        : hslToRgb(277 + treeRandom() * 25, 0.66 + treeRandom() * 0.28, 0.68 + treeRandom() * 0.16);
+      addTreePoint(
+        treeData,
+        Math.cos(theta) * radius,
+        y,
+        Math.sin(theta) * radius,
+        rgb,
+        0.12 + treeRandom() * 0.34,
+        0.025 + treeRandom() * 0.055,
+        treeRandom(),
+        0.4 + treeRandom() * 1.4,
+        gold && treeRandom() < 0.55 ? 1 : 0
+      );
+    }
+
+    // A soft pool of light at the base, made of very low-opacity large sprites.
+    for (let i = 0; i < counts.mist; i++) {
+      const theta = treeRandom() * TAU;
+      const radius = Math.sqrt(treeRandom()) * 3.75;
+      const rgb = hslToRgb(280 + treeRandom() * 55, 0.72 + treeRandom() * 0.23, 0.55 + treeRandom() * 0.15);
+      addTreePoint(
+        treeData,
+        Math.cos(theta) * radius,
+        BASE_Y - 0.04 + (treeRandom() - 0.5) * 0.13,
+        Math.sin(theta) * radius,
+        rgb,
+        0.035 + treeRandom() * 0.07,
+        0.17 + treeRandom() * 0.31,
+        treeRandom(),
+        0.22 + treeRandom() * 0.55,
+        4
+      );
+    }
+
+    function ringColor(baseHue, random, goldChance) {
+      const gold = random() < goldChance;
+      if (gold) {
+        return {
+          rgb: hslToRgb(39 + random() * 10, 0.82 + random() * 0.16, 0.68 + random() * 0.12),
+          gold: true
+        };
+      }
+      return {
+        rgb: hslToRgb(baseHue + (random() - 0.5) * 22, 0.58 + random() * 0.32, 0.74 + random() * 0.15),
+        gold: false
+      };
+    }
+
+    const ringDefs = [
+      { radius: 3.15, y: -1.95, tilt: 0.38, roll: -0.13, speed: 0.19, precession: 0.15, phase: 0.9, x: 0.02, z: 0.08, hue: 316, spread: 0.042, goldChance: 0.07 },
+      { radius: 4.02, y: -0.68, tilt: -0.47, roll: 0.19, speed: -0.135, precession: 0.92, phase: 2.4, x: 0.09, z: -0.05, hue: 278, spread: 0.052, goldChance: 0.05 },
+      { radius: 3.58, y: 0.62, tilt: 0.57, roll: 0.09, speed: 0.11, precession: 0.50, phase: 4.0, x: -0.08, z: 0.10, hue: 330, spread: 0.044, goldChance: 0.08 },
+      { radius: 4.46, y: 1.62, tilt: -0.34, roll: -0.29, speed: -0.085, precession: 1.34, phase: 5.5, x: 0.05, z: -0.07, hue: 42, spread: 0.050, goldChance: 0.48 }
+    ];
+
+    const ringGeometries = [];
+    for (let r = 0; r < ringDefs.length; r++) {
+      const def = ringDefs[r];
+      const count = counts.rings[r];
+      const data = [];
+      for (let i = 0; i < count; i++) {
+        const bright = ringRandom() < 0.22;
+        const angle = ((i + ringRandom() * 0.86) / count) * TAU;
+        let spread = randomNormal(ringRandom) * def.spread;
+        if (ringRandom() < 0.07) spread += (ringRandom() - 0.5) * 0.32;
+        const radius = def.radius + spread;
+        const color = ringColor(def.hue, ringRandom, def.goldChance);
+        let alpha = bright ? 0.52 + ringRandom() * 0.34 : 0.22 + ringRandom() * 0.28;
+        let size = bright ? 0.062 + ringRandom() * 0.050 : 0.036 + ringRandom() * 0.027;
+        let kind = 0;
+        if (color.gold) {
+          alpha *= 1.15;
+          size *= 1.12;
+          if (ringRandom() < 0.30) kind = 1;
+        }
+        if (ringRandom() < 0.016) {
+          kind = 2;
+          size *= 1.45;
+          alpha = Math.min(1, alpha * 1.22);
+        }
+        data.push(
+          angle,
+          radius,
+          randomNormal(ringRandom) * 0.028,
+          color.rgb[0], color.rgb[1], color.rgb[2], clamp(alpha, 0, 1),
+          size,
+          ringRandom(),
+          (ringRandom() - 0.5) * 0.013,
+          kind
+        );
+      }
+      ringGeometries.push({ data: new Float32Array(data), count, def });
+    }
+
+    const treeDataTyped = new Float32Array(treeData);
+    const particleCount = (treeDataTyped.length / 11) + ringGeometries.reduce((sum, ring) => sum + ring.count, 0);
+
+    // Shaders -----------------------------------------------------------------
+    const treeVS = `
+      precision highp float;
+      attribute vec3 aPos;
+      attribute vec4 aColor;
+      attribute vec4 aMeta;
+      uniform mat4 uProj;
+      uniform mat4 uView;
+      uniform float uTime;
+      uniform float uRotY;
+      uniform float uFocalPx;
+      uniform float uMaxPoint;
+      uniform vec2 uNdcShift;
+      uniform float uDepthNear;
+      uniform float uDepthFar;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vKind;
+
+      mat3 rotateY(float angle) {
+        float c = cos(angle);
+        float s = sin(angle);
+        return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c);
+      }
+
+      void main() {
+        float phase = aMeta.y;
+        float kind = aMeta.w;
+        vec3 p = aPos;
+        float time = uTime;
+
+        float sway = sin(time * (0.20 + aMeta.z * 0.24) + phase * 6.283185 + aPos.y * 0.8);
+        p.x += sway * 0.018;
+        p.z += cos(time * (0.17 + aMeta.z * 0.21) + phase * 4.7) * 0.018;
+        p.y += sin(time * (0.32 + aMeta.z * 0.18) + phase * 9.0) * 0.008;
+        p = rotateY(uRotY) * p;
+
+        vec4 viewPos = uView * vec4(p, 1.0);
+        gl_Position = uProj * viewPos;
+        gl_Position.x += uNdcShift.x * gl_Position.w;
+        gl_Position.y += uNdcShift.y * gl_Position.w;
+
+        float twinkle = 0.5 + 0.5 * sin(time * (0.55 + aMeta.z * 1.9) + phase * 6.283185);
+        twinkle = 0.35 + 0.65 * twinkle;
+        float glint = pow(max(0.0, sin(time * (0.19 + aMeta.z * 0.27) + phase * 43.0)), 18.0);
+        float depth = -viewPos.z;
+        float depthFade = mix(1.0, 0.48, smoothstep(uDepthNear, uDepthFar, depth));
+        float kindBoost = (kind > 1.5 && kind < 2.5) ? 0.14 : 1.0;
+
+        float pointPx = aMeta.x * uFocalPx / max(0.35, depth) * (0.84 + twinkle * 0.24) * (1.0 + glint * 0.46 + kindBoost);
+        gl_PointSize = clamp(pointPx, 1.0, uMaxPoint);
+
+        vAlpha = aColor.a * (0.72 + 0.30 * twinkle + glint * 0.42) * depthFade;
+        vColor = aColor.rgb;
+        vKind = kind;
+      }
+    `;
+
+    const treeFS = `
+      precision mediump float;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vKind;
+
+      void main() {
+        vec2 q = gl_PointCoord * 2.0 - 1.0;
+        float r2 = dot(q, q);
+        if (r2 > 1.0) discard;
+        float r = sqrt(r2);
+        float edge = 1.0 - smoothstep(0.66, 1.0, r);
+        float halo = exp(-r2 * 3.7) * edge;
+        float core = exp(-r2 * 28.0);
+        float intensity = halo * 0.62 + core * 1.18;
+        vec3 tint = vColor;
+
+        if (vKind > 0.5 && vKind < 2.5) {
+          float rays = (
+            exp(-abs(q.y) * 62.0) * pow(max(0.0, 1.0 - abs(q.x)), 2.1) +
+            exp(-abs(q.x) * 62.0) * pow(max(0.0, 1.0 - abs(q.y)), 2.1)
+          ) * edge;
+          intensity += rays * (vKind < 1.5 ? 0.72 : 0.50);
+          tint = mix(tint, vec3(1.0, 0.88, 0.62), 0.42);
+        }
+        if (vKind > 1.5 && vKind < 2.5) {
+          float ring = exp(-pow((r - 0.34) * 12.0, 2.0)) * edge;
+          intensity += ring * 0.18;
+          tint = mix(tint, vec3(1.0, 0.93, 0.79), 0.25);
+        }
+        if (vKind > 3.5) {
+          intensity = halo * 0.50 + core * 0.18;
+          tint = mix(tint, vec3(1.0, 0.58, 0.87), 0.36);
+        }
+
+        intensity *= vAlpha;
+        intensity = clamp(intensity, 0.0, 1.0);
+        if (intensity < 0.002) discard;
+        gl_FragColor = vec4(tint * intensity, intensity);
+      }
+    `;
+
+    const ringVS = `
+      precision highp float;
+      attribute vec3 aOrbit;
+      attribute vec4 aColor;
+      attribute vec4 aMeta;
+      uniform mat4 uProj;
+      uniform mat4 uView;
+      uniform float uTime;
+      uniform float uRotY;
+      uniform float uFocalPx;
+      uniform float uMaxPoint;
+      uniform vec2 uNdcShift;
+      uniform float uDepthNear;
+      uniform float uDepthFar;
+      uniform vec3 uRingCenter;
+      uniform float uRingTilt;
+      uniform float uRingRoll;
+      uniform float uRingSpeed;
+      uniform float uRingPrecession;
+      uniform float uRingPhase;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vKind;
+
+      mat3 rotateX(float angle) {
+        float c = cos(angle);
+        float s = sin(angle);
+        return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c);
+      }
+      mat3 rotateZ(float angle) {
+        float c = cos(angle);
+        float s = sin(angle);
+        return mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0);
+      }
+      mat3 rotateY(float angle) {
+        float c = cos(angle);
+        float s = sin(angle);
+        return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c);
+      }
+
+      void main() {
+        float angle = aOrbit.x + uTime * (uRingSpeed + aMeta.z);
+        float radius = aOrbit.y * (1.0 + 0.008 * sin(uTime * 0.34 + aMeta.y * 6.283185));
+        vec3 p = vec3(cos(angle) * radius, aOrbit.z, sin(angle) * radius);
+        float tilt = uRingTilt + sin(uTime * 0.072 + uRingPhase) * 0.026;
+        p = rotateX(tilt) * p;
+        p = rotateZ(uRingRoll) * p;
+        p += uRingCenter;
+        float precession = uRingPrecession + sin(uTime * 0.052 + uRingPhase) * 0.085;
+        p = rotateY(precession) * p;
+        p = rotateY(uRotY) * p;
+
+        vec4 viewPos = uView * vec4(p, 1.0);
+        gl_Position = uProj * viewPos;
+        gl_Position.x += uNdcShift.x * gl_Position.w;
+        gl_Position.y += uNdcShift.y * gl_Position.w;
+
+        float twinkle = 0.5 + 0.5 * sin(uTime * (0.60 + aMeta.z * 1.7) + aMeta.y * 6.283185);
+        float glint = pow(max(0.0, sin(uTime * (0.27 + aMeta.z * 0.3) + aMeta.y * 39.0)), 16.0);
+        float depth = -viewPos.z;
+        float depthFade = mix(1.0, 0.55, smoothstep(uDepthNear, uDepthFar, depth));
+        gl_PointSize = clamp(aMeta.x * uFocalPx / max(0.35, depth) * (0.86 + twinkle * 0.26 + glint * 0.5), 1.0, uMaxPoint);
+        vAlpha = aColor.a * (0.72 + 0.34 * twinkle + glint * 0.48) * depthFade;
+        vColor = aColor.rgb;
+        vKind = aMeta.w;
+      }
+    `;
+
+    const ringFS = `
+      precision mediump float;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vKind;
+
+      void main() {
+        vec2 q = gl_PointCoord * 2.0 - 1.0;
+        float r2 = dot(q, q);
+        if (r2 > 1.0) discard;
+        float edge = 1.0 - smoothstep(0.70, 1.0, sqrt(r2));
+        float halo = exp(-r2 * 4.6) * edge * 0.92;
+        float mid = exp(-r2 * 15.0) * edge * 0.50;
+        float core = exp(-r2 * 72.0) * 1.05;
+        float intensity = halo + mid + core;
+        vec3 tint = vColor;
+
+        if (vKind > 0.5 && vKind < 1.5) {
+          float rays = (
+            exp(-abs(q.y) * 55.0) * pow(max(0.0, 1.0 - abs(q.x)), 2.0) +
+            exp(-abs(q.x) * 55.0) * pow(max(0.0, 1.0 - abs(q.y)), 2.0)
+          ) * edge;
+          intensity += rays * 0.30;
+          tint = mix(tint, vec3(1.0, 0.90, 0.68), 0.40);
+        }
+        if (vKind > 1.5) {
+          float ring = exp(-pow((sqrt(r2) - 0.34) * 11.0, 2.0)) * edge;
+          intensity += ring * 0.14;
+          tint = mix(tint, vec3(1.0, 0.95, 0.82), 0.30);
+        }
+
+        intensity *= vAlpha;
+        if (intensity < 0.002) discard;
+        intensity = clamp(intensity, 0.0, 1.0);
+        gl_FragColor = vec4(tint * intensity, intensity);
+      }
+    `;
+
+    // Rings use a softer halo so their narrow bands read as continuous light.
+    const starVS = `
+      precision highp float;
+      attribute vec2 aCorner;
+      uniform mat4 uProj;
+      uniform mat4 uView;
+      uniform vec2 uViewportPx;
+      uniform vec2 uStarHalfPx;
+      uniform vec2 uNdcShift;
+      uniform float uStarY;
+      varying vec2 vUv;
+
+      void main() {
+        vec4 clip = uProj * uView * vec4(0.0, uStarY, 0.0, 1.0);
+        vUv = aCorner;
+        vec2 pixelOffset = aCorner * uStarHalfPx;
+        clip.xy += pixelOffset / (uViewportPx * 0.5) * clip.w;
+        clip.x += uNdcShift.x * clip.w;
+        clip.y += uNdcShift.y * clip.w;
+        gl_Position = clip;
+      }
+    `;
+
+    const starFS = `
+      precision mediump float;
+      varying vec2 vUv;
+      uniform float uTime;
+      uniform highp vec2 uStarHalfPx;
+
+      void main() {
+        vec2 p = vUv;
+        if (abs(p.x) > 1.0 || abs(p.y) > 1.0) discard;
+
+        float aspect = max(1.0, uStarHalfPx.x / max(1.0, uStarHalfPx.y));
+        vec2 sp = vec2(p.x * aspect, p.y);
+        float sr = length(sp);
+        float hx = abs(p.x);
+        float hy = abs(p.y);
+
+        float shimmer = 0.91 + 0.09 * sin(uTime * 2.1) + 0.025 * sin(uTime * 4.7);
+        float pulse = 1.0 + 0.035 * sin(uTime * 1.15) + 0.016 * sin(uTime * 3.3 + 1.2);
+
+        // Circular core and halo in screen space, so the flare reads as a star, not a lens.
+        float halo = exp(-sr * 6.4) * 0.34 + exp(-sr * sr * 9.0) * 0.30 + exp(-sr * 2.8) * 0.08;
+        float core = exp(-sr * sr * 260.0) * 2.00 + exp(-sr * sr * 55.0) * 0.45;
+
+        // A long, thin horizontal ray and a shorter vertical ray make the cross.
+        float rayH = exp(-pow(hy / 0.017, 2.0)) * pow(max(0.0, 1.0 - hx), 1.35) * 1.15
+                   + exp(-pow(hy / 0.052, 2.0)) * pow(max(0.0, 1.0 - hx), 2.80) * 0.30;
+        float rayV = exp(-pow(hx / 0.016, 2.0)) * pow(max(0.0, 1.0 - hy), 1.25) * 1.05
+                   + exp(-pow(hx / 0.048, 2.0)) * pow(max(0.0, 1.0 - hy), 2.20) * 0.22;
+        float diag = (
+          exp(-abs(sp.x - sp.y) * 85.0) +
+          exp(-abs(sp.x + sp.y) * 85.0)
+        ) * pow(max(0.0, 1.0 - sr), 2.6) * 0.20;
+
+        float star = core + halo + rayH * 1.10 * shimmer + rayV * 0.92 * shimmer + diag;
+        star *= pulse;
+
+        vec3 rose = vec3(1.0, 0.46, 0.84);
+        vec3 champagne = vec3(1.0, 0.86, 0.65);
+        vec3 white = vec3(1.0, 0.985, 0.94);
+        vec3 color = mix(rose, champagne, smoothstep(0.0, 0.55, hx));
+        color = mix(color, white, clamp(core * 0.55 + 1.0 - smoothstep(0.0, 0.09, sr), 0.0, 1.0));
+
+        float intensity = clamp(star, 0.0, 3.0);
+        float alpha = clamp(intensity * 0.76, 0.0, 1.0);
+        if (alpha < 0.002) discard;
+        gl_FragColor = vec4(color * alpha * 1.34, alpha);
+      }
+    `;
+
+    function compileShader(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const message = gl.getShaderInfoLog(shader);
+        gl.deleteShader(shader);
+        throw new Error('Shader compile failed: ' + message);
+      }
+      return shader;
+    }
+
+    function createProgram(vsSource, fsSource) {
+      const program = gl.createProgram();
+      const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const message = gl.getProgramInfoLog(program);
+        gl.deleteProgram(program);
+        throw new Error('Program link failed: ' + message);
+      }
+      return program;
+    }
+
+    function getUniforms(program, names) {
+      const result = {};
+      for (let i = 0; i < names.length; i++) {
+        result[names[i]] = gl.getUniformLocation(program, names[i]);
+      }
+      return result;
+    }
+
+    const treeProgram = createProgram(treeVS, treeFS);
+    const ringProgram = createProgram(ringVS, ringFS);
+    const starProgram = createProgram(starVS, starFS);
+    const treeUniforms = getUniforms(treeProgram, [
+      'uProj', 'uView', 'uTime', 'uRotY', 'uFocalPx', 'uMaxPoint', 'uNdcShift',
+      'uDepthNear', 'uDepthFar'
+    ]);
+    const ringUniforms = getUniforms(ringProgram, [
+      'uProj', 'uView', 'uTime', 'uRotY', 'uFocalPx', 'uMaxPoint', 'uNdcShift',
+      'uDepthNear', 'uDepthFar', 'uRingCenter', 'uRingTilt', 'uRingRoll',
+      'uRingSpeed', 'uRingPrecession', 'uRingPhase'
+    ]);
+    const starUniforms = getUniforms(starProgram, [
+      'uProj', 'uView', 'uViewportPx', 'uStarHalfPx', 'uNdcShift', 'uStarY', 'uTime'
+    ]);
+
+    function getAttribute(program, name) {
+      const location = gl.getAttribLocation(program, name);
+      if (location < 0) throw new Error('Missing attribute: ' + name);
+      return location;
+    }
+
+    const treeAttribs = {
+      pos: getAttribute(treeProgram, 'aPos'),
+      color: getAttribute(treeProgram, 'aColor'),
+      meta: getAttribute(treeProgram, 'aMeta')
+    };
+    const ringAttribs = {
+      orbit: getAttribute(ringProgram, 'aOrbit'),
+      color: getAttribute(ringProgram, 'aColor'),
+      meta: getAttribute(ringProgram, 'aMeta')
+    };
+    const starAttrib = getAttribute(starProgram, 'aCorner');
+
+    function uploadBuffer(data) {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return buffer;
+    }
+
+    const treeBuffer = uploadBuffer(treeDataTyped);
+    const treeStride = 11 * 4;
+    const treeCount = treeDataTyped.length / 11;
+    const ringObjects = ringGeometries.map((geometry) => ({
+      buffer: uploadBuffer(geometry.data),
+      count: geometry.count,
+      def: geometry.def,
+      stride: 11 * 4
+    }));
+    const starBuffer = uploadBuffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+
+    const maxPoint = Math.min(64, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 64);
+
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendEquation(gl.FUNC_ADD);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.clearColor(0, 0, 0, 0);
+
+    const proj = new Float32Array(16);
+    const view = new Float32Array(16);
+    const camera = { dist: 12.5, eyeY: 0.78, baseShift: -0.06 };
+    const viewport = { width: 0, height: 0, dpr: 1 };
+    let starHalfPx = [190, 100];
+    let starHalfCss = [190, 100];
+
+    function perspective(out, fovy, aspect, near, far) {
+      const f = 1 / Math.tan(fovy / 2);
+      const nf = 1 / (near - far);
+      out.fill(0);
+      out[0] = f / aspect;
+      out[5] = f;
+      out[10] = (far + near) * nf;
+      out[11] = -1;
+      out[14] = 2 * far * near * nf;
+      return out;
+    }
+
+    function lookAt(out, eye, target, up) {
+      let zx = eye[0] - target[0];
+      let zy = eye[1] - target[1];
+      let zz = eye[2] - target[2];
+      let len = Math.hypot(zx, zy, zz) || 1;
+      zx /= len; zy /= len; zz /= len;
+
+      let xx = up[1] * zz - up[2] * zy;
+      let xy = up[2] * zx - up[0] * zz;
+      let xz = up[0] * zy - up[1] * zx;
+      len = Math.hypot(xx, xy, xz) || 1;
+      xx /= len; xy /= len; xz /= len;
+
+      const yx = zy * xz - zz * xy;
+      const yy = zz * xx - zx * xz;
+      const yz = zx * xy - zy * xx;
+
+      out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
+      out[4] = xy; out[5] = yy; out[6] = zy; out[7] = 0;
+      out[8] = xz; out[9] = yz; out[10] = zz; out[11] = 0;
+      out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+      out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+      out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+      out[15] = 1;
+      return out;
+    }
+
+    function recomputeComposition() {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      const portrait = h > w * 1.06;
+      const focal = 1 / Math.tan(FOV / 2);
+      const desiredHeight = portrait ? Math.min(h * 0.58, w * 1.00) : Math.min(h * 0.68, w * 0.57);
+      const dist = clamp(TREE_H * focal * (h / 2) / Math.max(220, desiredHeight), 9.6, 34);
+      camera.dist = dist;
+      camera.eyeY = portrait ? 0.82 : 0.78;
+      camera.baseShift = (!portrait && w >= 960) ? -0.065 : (w < 860 ? -0.012 : -0.025);
+      camera.portrait = portrait;
+      let halfW;
+      let halfH;
+      if (portrait) {
+        halfW = clamp(w * 0.35, 110, 170);
+        halfH = clamp(h * 0.085, 64, 88);
+      } else {
+        halfW = clamp(Math.min(w * 0.155, h * 0.215), 130, 205);
+        halfH = clamp(h * 0.105, 84, 108);
+      }
+      starHalfCss = [halfW, halfH];
+      return { w, h };
+    }
+
+    function resize() {
+      const { w, h } = recomputeComposition();
+      const pixelCap = initialNarrow ? 2100000 : 3900000;
+      let dpr = Math.min(window.devicePixelRatio || 1, initialNarrow ? 1.65 : 1.8);
+      dpr = Math.min(dpr, Math.sqrt(pixelCap / Math.max(1, w * h)));
+      dpr = Math.max(1, dpr);
+      viewport.width = w;
+      viewport.height = h;
+      viewport.dpr = dpr;
+      const bw = Math.max(1, Math.round(w * dpr));
+      const bh = Math.max(1, Math.round(h * dpr));
+      if (canvas.width !== bw || canvas.height !== bh) {
+        canvas.width = bw;
+        canvas.height = bh;
+      }
+      gl.viewport(0, 0, bw, bh);
+      starHalfPx = [starHalfCss[0] * dpr, starHalfCss[1] * dpr];
+    }
+
+    const tmpEye = [0, 0.78, 12.5];
+    const tmpTarget = [0, 0.15, 0];
+
+    function draw(time) {
+      const { width: w, height: h, dpr } = viewport;
+      if (!w || !h) return;
+      const p = pointer;
+      const driftX = Math.sin(time * 0.11) * 0.085 + Math.sin(time * 0.037 + 1.3) * 0.035;
+      tmpEye[0] = p.x * 0.58 + driftX;
+      tmpEye[1] = camera.eyeY + p.y * 0.17 + Math.sin(time * 0.09) * 0.028;
+      tmpEye[2] = camera.dist - p.y * 0.12;
+      tmpTarget[0] = p.x * 0.15;
+      tmpTarget[1] = 0.15;
+      tmpTarget[2] = 0;
+      lookAt(view, tmpEye, tmpTarget, [0, 1, 0]);
+      perspective(proj, FOV, w / h, 0.1, 80);
+
+      const focalPx = (1 / Math.tan(FOV / 2)) * (canvas.height / 2);
+      const shiftX = camera.baseShift;
+      const shiftY = camera.portrait ? -0.15 : -0.026;
+      const rotY = time * 0.074 + p.x * 0.20;
+      const near = camera.dist - 4.0;
+      const far = camera.dist + 5.5;
+
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      // Rings first; additive blending means their soft overlaps still read as light.
+      gl.useProgram(ringProgram);
+      gl.uniformMatrix4fv(ringUniforms.uProj, false, proj);
+      gl.uniformMatrix4fv(ringUniforms.uView, false, view);
+      gl.uniform1f(ringUniforms.uTime, time);
+      gl.uniform1f(ringUniforms.uRotY, rotY);
+      gl.uniform1f(ringUniforms.uFocalPx, focalPx);
+      gl.uniform1f(ringUniforms.uMaxPoint, maxPoint);
+      gl.uniform2f(ringUniforms.uNdcShift, shiftX, shiftY);
+      gl.uniform1f(ringUniforms.uDepthNear, near);
+      gl.uniform1f(ringUniforms.uDepthFar, far);
+
+      for (let i = 0; i < ringObjects.length; i++) {
+        const ring = ringObjects[i];
+        const def = ring.def;
+        gl.uniform3f(ringUniforms.uRingCenter, def.x, def.y, def.z);
+        gl.uniform1f(ringUniforms.uRingTilt, def.tilt);
+        gl.uniform1f(ringUniforms.uRingRoll, def.roll);
+        gl.uniform1f(ringUniforms.uRingSpeed, def.speed);
+        gl.uniform1f(ringUniforms.uRingPrecession, def.precession);
+        gl.uniform1f(ringUniforms.uRingPhase, def.phase);
+        gl.bindBuffer(gl.ARRAY_BUFFER, ring.buffer);
+        gl.enableVertexAttribArray(ringAttribs.orbit);
+        gl.vertexAttribPointer(ringAttribs.orbit, 3, gl.FLOAT, false, ring.stride, 0);
+        gl.enableVertexAttribArray(ringAttribs.color);
+        gl.vertexAttribPointer(ringAttribs.color, 4, gl.FLOAT, false, ring.stride, 12);
+        gl.enableVertexAttribArray(ringAttribs.meta);
+        gl.vertexAttribPointer(ringAttribs.meta, 4, gl.FLOAT, false, ring.stride, 28);
+        gl.drawArrays(gl.POINTS, 0, ring.count);
+      }
+
+      // The tree itself.
+      gl.useProgram(treeProgram);
+      gl.uniformMatrix4fv(treeUniforms.uProj, false, proj);
+      gl.uniformMatrix4fv(treeUniforms.uView, false, view);
+      gl.uniform1f(treeUniforms.uTime, time);
+      gl.uniform1f(treeUniforms.uRotY, rotY);
+      gl.uniform1f(treeUniforms.uFocalPx, focalPx);
+      gl.uniform1f(treeUniforms.uMaxPoint, maxPoint);
+      gl.uniform2f(treeUniforms.uNdcShift, shiftX, shiftY);
+      gl.uniform1f(treeUniforms.uDepthNear, near);
+      gl.uniform1f(treeUniforms.uDepthFar, far);
+      gl.bindBuffer(gl.ARRAY_BUFFER, treeBuffer);
+      gl.enableVertexAttribArray(treeAttribs.pos);
+      gl.vertexAttribPointer(treeAttribs.pos, 3, gl.FLOAT, false, treeStride, 0);
+      gl.enableVertexAttribArray(treeAttribs.color);
+      gl.vertexAttribPointer(treeAttribs.color, 4, gl.FLOAT, false, treeStride, 12);
+      gl.enableVertexAttribArray(treeAttribs.meta);
+      gl.vertexAttribPointer(treeAttribs.meta, 4, gl.FLOAT, false, treeStride, 28);
+      gl.drawArrays(gl.POINTS, 0, treeCount);
+
+      // The star is a screen-facing flare, anchored to the top of the cone.
+      gl.useProgram(starProgram);
+      gl.uniformMatrix4fv(starUniforms.uProj, false, proj);
+      gl.uniformMatrix4fv(starUniforms.uView, false, view);
+      gl.uniform2f(starUniforms.uViewportPx, canvas.width, canvas.height);
+      gl.uniform2f(starUniforms.uStarHalfPx, starHalfPx[0], starHalfPx[1]);
+      gl.uniform2f(starUniforms.uNdcShift, shiftX, shiftY);
+      gl.uniform1f(starUniforms.uStarY, STAR_Y);
+      gl.uniform1f(starUniforms.uTime, time);
+      gl.bindBuffer(gl.ARRAY_BUFFER, starBuffer);
+      gl.enableVertexAttribArray(starAttrib);
+      gl.vertexAttribPointer(starAttrib, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      return { dpr };
+    }
+
+    return {
+      resize,
+      draw,
+      particleCount,
+      get renderer() { return 'webgl'; }
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  const starfield = createStarfield();
+  let webglScene = null;
+  try {
+    webglScene = createWebGLScene();
+  } catch (error) {
+    console.error(error);
+    if (webglError) webglError.hidden = false;
+  }
+
+  starfield.resize();
+  if (webglScene) webglScene.resize();
+
+  let elapsed = 0;
+  let lastTime = performance.now();
+  let rafId = 0;
+  let resizeScheduled = false;
+  let firstDraw = true;
+
+  function render(time, dt) {
+    starfield.draw(time, dt);
+    if (webglScene) webglScene.draw(time);
+    if (firstDraw) {
+      firstDraw = false;
+      firstFrameDrawn = true;
+      scheduleReady();
+    }
+  }
+
+  function tick(now) {
+    rafId = 0;
+    if (document.hidden) return;
+    const dt = clamp((now - lastTime) / 1000, 0, 0.05);
+    lastTime = now;
+    elapsed += dt;
+    pointer.x = lerp(pointer.x, pointerTarget.x, Math.min(1, dt * 2.6));
+    pointer.y = lerp(pointer.y, pointerTarget.y, Math.min(1, dt * 2.6));
+    render(elapsed, dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (rafId || reducedMotion) return;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function onResize() {
+    if (resizeScheduled) return;
+    resizeScheduled = true;
+    requestAnimationFrame(() => {
+      resizeScheduled = false;
+      starfield.resize();
+      if (webglScene) webglScene.resize();
+      if (reducedMotion) {
+        starfield.draw(1.4, 0);
+        if (webglScene) webglScene.draw(1.4);
+      }
+    });
+  }
+
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('orientationchange', onResize, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else {
+      start();
+    }
+  });
+
+  if (reducedMotion) {
+    pointer.x = 0;
+    pointer.y = 0;
+    render(1.4, 0);
+  } else {
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // A small public handle, useful for debugging and for anyone curious.
+  window.__starlightTree = {
+    get renderer() { return webglScene ? 'webgl' : 'starlight'; },
+    get particleCount() { return webglScene ? webglScene.particleCount : 0; },
+    get starCount() { return starfield.count || 0; }
+  };
+})();
+</script>
+</body>
+</html>
