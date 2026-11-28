@@ -273,6 +273,88 @@ body.ready .signature{
   transform:translateY(0);
   transition:opacity 1.8s ease .85s,transform 1.8s var(--ease-out) .8s;
 }
+.dedication{
+  position:absolute;
+  z-index:6;
+  left:clamp(1.4rem,4.6vw,4.6rem);
+  top:50%;
+  width:clamp(190px,16.5vw,245px);
+  padding:1.05rem 1.15rem 1rem;
+  border:1px solid rgba(255,221,180,.14);
+  border-radius:14px;
+  background:linear-gradient(150deg,rgba(20,6,30,.50),rgba(8,2,14,.24));
+  box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,239,212,.05);
+  -webkit-backdrop-filter:blur(14px) saturate(125%);
+  backdrop-filter:blur(14px) saturate(125%);
+  pointer-events:none;
+  opacity:0;
+  transform:translate3d(-14px,-50%,0);
+}
+body.ready .dedication{
+  opacity:1;
+  transform:translate3d(0,-50%,0);
+  transition:opacity 1.7s ease .55s,transform 1.9s var(--ease-out) .5s;
+}
+.dedi-eyebrow{
+  margin:0;
+  color:rgba(255,224,181,.52);
+  font-size:8px;
+  letter-spacing:.32em;
+  line-height:1.7;
+  text-transform:uppercase;
+}
+.dedi-eyebrow i{
+  margin:0 .34em;
+  font-style:normal;
+  color:rgba(255,224,181,.30);
+}
+.dedi-to{
+  display:flex;
+  align-items:baseline;
+  gap:.55rem;
+  margin:.62rem 0 0;
+  line-height:1.1;
+}
+.dedi-to span{
+  color:rgba(255,224,181,.66);
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  font-size:15px;
+  letter-spacing:.01em;
+}
+.dedi-to strong{
+  color:#ffe8c4;
+  font-family:"Ma Shan Zheng","STXingkai","KaiTi","Kaiti SC","STKaiti",serif;
+  font-weight:400;
+  font-size:clamp(27px,2.55vw,37px);
+  letter-spacing:.06em;
+  text-shadow:0 0 22px rgba(255,162,216,.20),0 2px 16px rgba(3,0,8,.55);
+}
+.dedi-rule{
+  display:block;
+  width:32px;
+  height:1px;
+  margin:1rem 0 .78rem;
+  background:linear-gradient(90deg,rgba(255,218,168,.52),rgba(255,218,168,0));
+}
+.dedi-footer{
+  margin:0;
+  color:rgba(255,224,181,.38);
+  font-size:7px;
+  letter-spacing:.28em;
+  line-height:1.7;
+  text-transform:uppercase;
+}
+.dedi-footer i{margin:0 .4em;font-style:normal;color:rgba(255,224,181,.22)}
+.dedi-spark{
+  position:absolute;
+  right:.82rem;
+  top:.72rem;
+  color:rgba(255,226,181,.55);
+  font-size:10px;
+  line-height:1;
+  text-shadow:0 0 12px rgba(255,183,221,.58);
+}
 .hint{
   position:absolute;
   z-index:6;
@@ -396,6 +478,9 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
   0%{transform:translate3d(-1.5%,-1%,0) scale(1);opacity:.72}
   100%{transform:translate3d(2%,2.2%,0) scale(1.08);opacity:1}
 }
+@media (max-width:1180px){
+  .dedication{display:none}
+}
 @media (max-width:1100px){
   .greeting{width:min(38rem,52vw);right:clamp(1.4rem,4.8vw,4rem)}
   .merry{font-size:clamp(58px,min(7.2vw,10vh),88px)}
@@ -440,6 +525,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
   .blessing{font-size:clamp(15px,2.2vh,19px);line-height:1.65;margin-top:.55rem}
   .wish{margin-top:.4rem}
   .signature{display:none}
+  .dedication{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{
@@ -447,8 +533,9 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     animation-iteration-count:1 !important;
     scroll-behavior:auto !important;
   }
-  .greeting,.signature,.hint,#starfield,#scene{transition-duration:.001ms !important}
+  .greeting,.signature,.hint,.dedication,#starfield,#scene{transition-duration:.001ms !important}
   .greeting,.signature,.hint{opacity:1 !important;transform:none !important}
+  .dedication{opacity:1 !important;transform:translate3d(0,-50%,0) !important}
 }
 </style>
 </head>
@@ -475,6 +562,14 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     <p class="blessing">愿这一树星光，<span>落进你温柔的梦里。</span></p>
     <p class="wish">圣诞快乐<i>·</i>岁岁平安</p>
   </header>
+
+  <aside class="dedication" aria-label="给你的一封信">
+    <p class="dedi-eyebrow">For you<i>·</i>只为你</p>
+    <p class="dedi-to"><span>To:</span><strong>亲爱的</strong></p>
+    <span class="dedi-rule" aria-hidden="true"></span>
+    <p class="dedi-footer">Merry Christmas<i>·</i>2026</p>
+    <span class="dedi-spark" aria-hidden="true">✦</span>
+  </aside>
 
   <p class="signature">Under the same stars</p>
   <p class="hint"><span class="hint-dot">✦</span><span class="hint-copy"><span class="hint-wide">轻移光标</span><span class="hint-narrow">星河入梦</span></span><span>·</span>星光随行<span class="hint-dot">✦</span></p>
@@ -797,14 +892,14 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
 
     const lowPower = initialNarrow || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
     const counts = {
-      tree: lowPower ? 2600 : 3400,
-      veil: lowPower ? 440 : 680,
-      garland: lowPower ? 680 : 720,
-      ornaments: lowPower ? 110 : 160,
-      dust: lowPower ? 100 : 145,
-      mist: lowPower ? 36 : 52,
-      top: lowPower ? 46 : 56,
-      rings: lowPower ? [400, 430, 410, 450] : [820, 880, 840, 900]
+      tree: lowPower ? 3000 : 4400,
+      veil: lowPower ? 520 : 900,
+      garland: lowPower ? 700 : 760,
+      ornaments: lowPower ? 130 : 190,
+      dust: lowPower ? 115 : 180,
+      mist: lowPower ? 40 : 58,
+      top: lowPower ? 50 : 60,
+      rings: lowPower ? [460, 500, 470, 520] : [950, 1000, 960, 1020]
     };
 
     const BASE_Y = -3.28;
@@ -894,7 +989,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
       let alpha = internal ? 0.085 + treeRandom() * 0.16 : 0.20 + treeRandom() * 0.245;
       if (shell > 1) alpha *= 0.78;
       if (h > 0.93) alpha *= lerp(1, 0.52, (h - 0.93) / 0.07);
-      let size = internal ? 0.024 + treeRandom() * 0.027 : 0.031 + treeRandom() * 0.037;
+      let size = internal ? 0.022 + treeRandom() * 0.024 : 0.028 + treeRandom() * 0.032;
       let kind = 0;
       if (color.gold && treeRandom() < 0.34) {
         kind = 1;
@@ -934,7 +1029,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
         Math.sin(theta) * radius,
         rgb,
         0.035 + treeRandom() * 0.085,
-        0.016 + treeRandom() * 0.023,
+        0.015 + treeRandom() * 0.020,
         treeRandom(),
         0.3 + treeRandom() * 1.2,
         0
@@ -954,7 +1049,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
         const bead = treeRandom();
         let rgb;
         let kind = 0;
-        let size = 0.045 + treeRandom() * 0.030;
+        let size = 0.041 + treeRandom() * 0.027;
         let alpha = 0.48 + treeRandom() * 0.24;
         if (bead < 0.13) {
           rgb = hslToRgb(39 + treeRandom() * 10, 0.86 + treeRandom() * 0.12, 0.64 + treeRandom() * 0.13);
@@ -1012,7 +1107,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
         Math.sin(theta) * radius,
         rgb,
         0.62 + treeRandom() * 0.32,
-        0.072 + treeRandom() * 0.062,
+        0.066 + treeRandom() * 0.052,
         treeRandom(),
         0.4 + treeRandom() * 1.5,
         2
@@ -1034,7 +1129,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
         Math.sin(theta) * radius,
         rgb,
         0.38 + treeRandom() * 0.32,
-        0.022 + treeRandom() * 0.04,
+        0.020 + treeRandom() * 0.034,
         treeRandom(),
         0.8 + treeRandom() * 1.4,
         treeRandom() < 0.24 ? 2 : 0
@@ -1117,7 +1212,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
         const radius = def.radius + spread;
         const color = ringColor(def.hue, ringRandom, def.goldChance);
         let alpha = bright ? 0.52 + ringRandom() * 0.34 : 0.22 + ringRandom() * 0.28;
-        let size = bright ? 0.062 + ringRandom() * 0.050 : 0.036 + ringRandom() * 0.027;
+        let size = bright ? 0.056 + ringRandom() * 0.042 : 0.032 + ringRandom() * 0.022;
         let kind = 0;
         if (color.gold) {
           alpha *= 1.15;
