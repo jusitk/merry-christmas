@@ -81,19 +81,16 @@ body{
 .nebula{
   position:absolute;
   border-radius:50%;
-  will-change:transform,opacity;
 }
 .nebula-a{
   width:78vmax;height:66vmax;
   left:-20vmax;top:-22vmax;
   background:radial-gradient(circle at 52% 50%,rgba(95,34,166,.20) 0%,rgba(80,28,138,.10) 34%,rgba(5,0,12,0) 68%);
-  animation:nebulaDrift 28s ease-in-out infinite alternate;
 }
 .nebula-b{
   width:62vmax;height:55vmax;
   right:-20vmax;top:26vh;
   background:radial-gradient(circle at 45% 50%,rgba(172,32,122,.13) 0%,rgba(92,24,122,.07) 40%,rgba(5,0,12,0) 70%);
-  animation:nebulaDrift 36s ease-in-out -11s infinite alternate-reverse;
 }
 .tree-aura{
   position:absolute;
@@ -113,7 +110,6 @@ body{
   width:60%;height:14%;
   transform:translate(-50%,-50%);
   background:radial-gradient(ellipse,rgba(255,125,215,.13) 0%,rgba(164,63,204,.07) 38%,rgba(5,0,12,0) 72%);
-  filter:blur(8px);
 }
 #starfield,#scene{
   position:absolute;
@@ -123,7 +119,7 @@ body{
   display:block;
 }
 #starfield{z-index:1;pointer-events:none}
-#scene{z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 2.2s ease .1s}
+#scene{z-index:2;pointer-events:none;opacity:0;transition:opacity 2.2s ease .1s}
 #starfield{opacity:0;transition:opacity 2s ease}
 body.ready #starfield,body.ready #scene{opacity:1}
 .vignette{
@@ -140,8 +136,7 @@ body.ready #starfield,body.ready #scene{opacity:1}
   inset:-40%;
   z-index:4;
   pointer-events:none;
-  opacity:.036;
-  mix-blend-mode:soft-light;
+  opacity:.022;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
   background-size:180px 180px;
 }
@@ -278,14 +273,12 @@ body.ready .signature{
   z-index:6;
   left:clamp(1.4rem,4.6vw,4.6rem);
   top:50%;
-  width:clamp(190px,16.5vw,245px);
-  padding:1.05rem 1.15rem 1rem;
-  border:1px solid rgba(255,221,180,.14);
+  width:clamp(210px,18vw,260px);
+  padding:1.15rem 1.25rem 1rem;
+  border:1px solid rgba(255,221,180,.16);
   border-radius:14px;
-  background:linear-gradient(150deg,rgba(20,6,30,.50),rgba(8,2,14,.24));
+  background:linear-gradient(150deg,rgba(20,6,30,.70),rgba(8,2,14,.48));
   box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,239,212,.05);
-  -webkit-backdrop-filter:blur(14px) saturate(125%);
-  backdrop-filter:blur(14px) saturate(125%);
   pointer-events:none;
   opacity:0;
   transform:translate3d(-14px,-50%,0);
@@ -295,46 +288,23 @@ body.ready .dedication{
   transform:translate3d(0,-50%,0);
   transition:opacity 1.7s ease .55s,transform 1.9s var(--ease-out) .5s;
 }
-.dedi-eyebrow{
+.dedi-bless{
   margin:0;
-  color:rgba(255,224,181,.52);
-  font-size:8px;
-  letter-spacing:.32em;
-  line-height:1.7;
-  text-transform:uppercase;
-}
-.dedi-eyebrow i{
-  margin:0 .34em;
-  font-style:normal;
-  color:rgba(255,224,181,.30);
-}
-.dedi-to{
-  display:flex;
-  align-items:baseline;
-  gap:.55rem;
-  margin:.62rem 0 0;
-  line-height:1.1;
-}
-.dedi-to span{
-  color:rgba(255,224,181,.66);
-  font-family:Georgia,"Times New Roman",serif;
-  font-style:italic;
-  font-size:15px;
-  letter-spacing:.01em;
-}
-.dedi-to strong{
   color:#ffe8c4;
-  font-family:"Ma Shan Zheng","STXingkai","KaiTi","Kaiti SC","STKaiti",serif;
+  font-family:"Great Vibes","Segoe Script","Snell Roundhand","Brush Script MT",cursive;
   font-weight:400;
-  font-size:clamp(27px,2.55vw,37px);
-  letter-spacing:.06em;
-  text-shadow:0 0 22px rgba(255,162,216,.20),0 2px 16px rgba(3,0,8,.55);
+  font-size:clamp(34px,3.2vw,46px);
+  line-height:.95;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  font-feature-settings:"kern" 1,"liga" 1;
+  text-shadow:0 0 26px rgba(255,162,216,.24),0 2px 18px rgba(3,0,8,.55);
 }
 .dedi-rule{
   display:block;
   width:32px;
   height:1px;
-  margin:1rem 0 .78rem;
+  margin:1.1rem 0 .78rem;
   background:linear-gradient(90deg,rgba(255,218,168,.52),rgba(255,218,168,0));
 }
 .dedi-footer{
@@ -407,8 +377,6 @@ body.ready .hint{
   letter-spacing:.06em;
   line-height:1.8;
   text-align:center;
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
 }
 .webgl-error[hidden]{display:none}
 #loader{
@@ -473,10 +441,6 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes loaderPulse{
   0%,100%{opacity:.52;transform:scale(.92)}
   50%{opacity:1;transform:scale(1.04)}
-}
-@keyframes nebulaDrift{
-  0%{transform:translate3d(-1.5%,-1%,0) scale(1);opacity:.72}
-  100%{transform:translate3d(2%,2.2%,0) scale(1.08);opacity:1}
 }
 @media (max-width:1180px){
   .dedication{display:none}
@@ -563,9 +527,8 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     <p class="wish">圣诞快乐<i>·</i>岁岁平安</p>
   </header>
 
-  <aside class="dedication" aria-label="给你的一封信">
-    <p class="dedi-eyebrow">For you<i>·</i>只为你</p>
-    <p class="dedi-to"><span>To:</span><strong>亲爱的</strong></p>
+  <aside class="dedication" aria-label="bless you，Merry Christmas 2026">
+    <p class="dedi-bless">bless you</p>
     <span class="dedi-rule" aria-hidden="true"></span>
     <p class="dedi-footer">Merry Christmas<i>·</i>2026</p>
     <span class="dedi-spark" aria-hidden="true">✦</span>
@@ -632,6 +595,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
   }, 2200);
 
   window.addEventListener('error', (event) => {
+    window.__starlightError = String(event.error || event.message || 'unknown error');
     if (!body.classList.contains('ready')) {
       console.error(event.error || event.message);
       firstFrameDrawn = true;
@@ -890,16 +854,43 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     }) || canvas.getContext('experimental-webgl');
     if (!gl) throw new Error('WebGL is not available');
 
-    const lowPower = initialNarrow || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-    const counts = {
-      tree: lowPower ? 3000 : 4400,
-      veil: lowPower ? 520 : 900,
-      garland: lowPower ? 700 : 760,
-      ornaments: lowPower ? 130 : 190,
-      dust: lowPower ? 115 : 180,
-      mist: lowPower ? 40 : 58,
-      top: lowPower ? 50 : 60,
-      rings: lowPower ? [460, 500, 470, 520] : [950, 1000, 960, 1020]
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = debugInfo
+      ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || '')
+      : '';
+    const softwareRenderer = /swiftshader|llvmpipe|software|basic render/i.test(gpu);
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = navigator.deviceMemory || 8;
+    const lowPower = initialNarrow || cores <= 4 || memory <= 4;
+    const qualityTier = softwareRenderer ? 0 : (lowPower ? 1 : 2);
+
+    const counts = qualityTier === 0 ? {
+      tree: 1500,
+      veil: 180,
+      garland: 300,
+      ornaments: 55,
+      dust: 40,
+      mist: 16,
+      top: 24,
+      rings: [150, 165, 155, 175]
+    } : qualityTier === 1 ? {
+      tree: 2300,
+      veil: 360,
+      garland: 500,
+      ornaments: 95,
+      dust: 80,
+      mist: 28,
+      top: 38,
+      rings: [330, 360, 340, 380]
+    } : {
+      tree: 3300,
+      veil: 560,
+      garland: 660,
+      ornaments: 155,
+      dust: 140,
+      mist: 45,
+      top: 52,
+      rings: [760, 800, 770, 820]
     };
 
     const BASE_Y = -3.28;
@@ -1334,6 +1325,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
           tint = mix(tint, vec3(1.0, 0.58, 0.87), 0.36);
         }
 
+        intensity *= 1.12;
         intensity *= vAlpha;
         intensity = clamp(intensity, 0.0, 1.0);
         if (intensity < 0.002) discard;
@@ -1440,6 +1432,7 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
           tint = mix(tint, vec3(1.0, 0.95, 0.82), 0.30);
         }
 
+        intensity *= 1.10;
         intensity *= vAlpha;
         if (intensity < 0.002) discard;
         intensity = clamp(intensity, 0.0, 1.0);
@@ -1608,7 +1601,8 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     }));
     const starBuffer = uploadBuffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
 
-    const maxPoint = Math.min(64, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 64);
+    const pointCap = qualityTier === 0 ? 24 : (qualityTier === 1 ? 36 : 48);
+    const maxPoint = Math.min(pointCap, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 64);
 
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
@@ -1688,10 +1682,11 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
 
     function resize() {
       const { w, h } = recomputeComposition();
-      const pixelCap = initialNarrow ? 2100000 : 3900000;
-      let dpr = Math.min(window.devicePixelRatio || 1, initialNarrow ? 1.65 : 1.8);
+      const pixelCap = qualityTier === 0 ? 320000 : (qualityTier === 1 ? 1700000 : 2600000);
+      const dprCap = qualityTier === 0 ? 0.6 : (qualityTier === 1 ? 1.4 : 1.5);
+      let dpr = Math.min(window.devicePixelRatio || 1, dprCap);
       dpr = Math.min(dpr, Math.sqrt(pixelCap / Math.max(1, w * h)));
-      dpr = Math.max(1, dpr);
+      dpr = Math.max(0.5, dpr);
       viewport.width = w;
       viewport.height = h;
       viewport.dpr = dpr;
@@ -1707,10 +1702,12 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
 
     const tmpEye = [0, 0.78, 12.5];
     const tmpTarget = [0, 0.15, 0];
+    let frameCount = 0;
 
     function draw(time) {
       const { width: w, height: h, dpr } = viewport;
       if (!w || !h) return;
+      frameCount += 1;
       const p = pointer;
       const driftX = Math.sin(time * 0.11) * 0.085 + Math.sin(time * 0.037 + 1.3) * 0.035;
       tmpEye[0] = p.x * 0.58 + driftX;
@@ -1803,6 +1800,11 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
       resize,
       draw,
       particleCount,
+      qualityTier,
+      staticScene: qualityTier === 0,
+      gpu,
+      get frames() { return frameCount; },
+      frameInterval: qualityTier === 0 ? 1000 / 30 : (qualityTier === 1 ? 1000 / 40 : 0),
       get renderer() { return 'webgl'; }
     };
   }
@@ -1812,25 +1814,48 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
   // ---------------------------------------------------------------------------
   const starfield = createStarfield();
   let webglScene = null;
-  try {
-    webglScene = createWebGLScene();
-  } catch (error) {
-    console.error(error);
-    if (webglError) webglError.hidden = false;
+  let webglPending = false;
+  let freezeWebGL = false;
+  let webglInitMs = 0;
+  let webglInitParts = { create: 0, resize: 0, draw: 0 };
+
+  function initWebGL() {
+    if (webglScene || webglPending) return;
+    webglPending = true;
+    const startedAt = performance.now();
+    try {
+      webglScene = createWebGLScene();
+      const created = performance.now();
+      webglScene.resize();
+      const resized = performance.now();
+      if (reducedMotion || webglScene.staticScene) {
+        webglScene.draw(1.4);
+        freezeWebGL = true;
+      }
+      const drawn = performance.now();
+      webglInitParts = { create: created - startedAt, resize: resized - created, draw: drawn - resized };
+    } catch (error) {
+      console.error(error);
+      if (webglError) webglError.hidden = false;
+    } finally {
+      webglInitMs = performance.now() - startedAt;
+      webglPending = false;
+    }
   }
 
   starfield.resize();
-  if (webglScene) webglScene.resize();
 
   let elapsed = 0;
   let lastTime = performance.now();
+  let lastDrawTime = 0;
   let rafId = 0;
   let resizeScheduled = false;
   let firstDraw = true;
+  let tickCount = 0;
 
   function render(time, dt) {
     starfield.draw(time, dt);
-    if (webglScene) webglScene.draw(time);
+    if (webglScene && !freezeWebGL) webglScene.draw(time);
     if (firstDraw) {
       firstDraw = false;
       firstFrameDrawn = true;
@@ -1840,7 +1865,14 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
 
   function tick(now) {
     rafId = 0;
+    tickCount += 1;
     if (document.hidden) return;
+    const frameInterval = webglScene ? webglScene.frameInterval : 0;
+    if (frameInterval && now - lastDrawTime < frameInterval - 1) {
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    lastDrawTime = now;
     const dt = clamp((now - lastTime) / 1000, 0, 0.05);
     lastTime = now;
     elapsed += dt;
@@ -1862,10 +1894,13 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     requestAnimationFrame(() => {
       resizeScheduled = false;
       starfield.resize();
-      if (webglScene) webglScene.resize();
+      if (webglScene) {
+        webglScene.resize();
+        if (freezeWebGL) webglScene.draw(1.4);
+      }
       if (reducedMotion) {
         starfield.draw(1.4, 0);
-        if (webglScene) webglScene.draw(1.4);
+        if (webglScene && !freezeWebGL) webglScene.draw(1.4);
       }
     });
   }
@@ -1882,19 +1917,28 @@ body.ready #loader{opacity:0;visibility:hidden;pointer-events:none}
     }
   });
 
-  if (reducedMotion) {
-    pointer.x = 0;
-    pointer.y = 0;
-    render(1.4, 0);
-  } else {
-    rafId = requestAnimationFrame(tick);
-  }
+  pointer.x = 0;
+  pointer.y = 0;
+  // Paint the starfield immediately so the page responds even before WebGL starts.
+  render(1.4, 0);
+  if (!reducedMotion) rafId = requestAnimationFrame(tick);
+
+  // Let the background and typography paint first; compile the 3D scene afterwards.
+  window.setTimeout(initWebGL, 650);
 
   // A small public handle, useful for debugging and for anyone curious.
   window.__starlightTree = {
     get renderer() { return webglScene ? 'webgl' : 'starlight'; },
     get particleCount() { return webglScene ? webglScene.particleCount : 0; },
-    get starCount() { return starfield.count || 0; }
+    get starCount() { return starfield.count || 0; },
+    get qualityTier() { return webglScene ? webglScene.qualityTier : -1; },
+    get frameInterval() { return webglScene ? webglScene.frameInterval : 0; },
+    get frames() { return webglScene ? webglScene.frames : 0; },
+    get webglInitMs() { return Math.round(webglInitMs); },
+    get webglInitParts() { return webglInitParts; },
+    get ticks() { return tickCount; },
+    get error() { return window.__starlightError || ''; },
+    get gpu() { return webglScene ? webglScene.gpu : ''; }
   };
 })();
 </script>
