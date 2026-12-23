@@ -123,7 +123,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .eyebrow__year { border: 1px solid rgba(231, 192, 137, .32); border-radius: 999px; padding: 4px 9px 3px 11px; font-size: .72em; letter-spacing: .16em; color: #e8c590; }
 .hero h1 {
   margin: 0; font-family: var(--serif); font-weight: 700;
-  font-size: clamp(58px, 6.7vw, 110px); line-height: 1.14; letter-spacing: .035em; color: #f5f1e9;
+  font-size: clamp(58px, 6.7vw, 92px); line-height: 1.14; letter-spacing: .035em; color: #f5f1e9;
   text-shadow: 0 2px 30px rgba(0, 8, 20, .35);
 }
 .hero h1 > span { display: block; white-space: nowrap; }
@@ -372,7 +372,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .icon-btn { padding: 0 10px; }
   .top-pill { padding: 4px 5px; }
   .hero { left: clamp(22px, 4vw, 48px); width: min(420px, 43vw); }
-  .hero h1 { font-size: clamp(52px, 6.5vw, 80px); }
+  .hero h1 { font-size: clamp(52px, 6.5vw, 72px); }
 }
 @media (max-width: 680px) {
   .wish-grid { grid-template-columns: 1fr; max-height: min(46vh, 440px); }
