@@ -29,23 +29,26 @@ GCM = r"C:\Program Files\Git\mingw64\bin\git-credential-manager.exe"
 
 # Assets first, then the HTML that points at them, then documentation.
 UPLOADS = [
-    ("assets/fonts/cormorant-garamond-latin.woff2", "Add Cormorant Garamond font subset"),
-    ("assets/fonts/cormorant-garamond-italic-latin.woff2", "Add Cormorant Garamond italic subset"),
-    ("assets/fonts/noto-serif-sc-subset.woff2", "Add Noto Serif SC subset for the new copy"),
-    ("assets/fonts/ma-shan-zheng-subset.woff2", "Add Ma Shan Zheng subset"),
-    ("assets/vendor/three.min.js", "Vendor three.js r149 (MIT)"),
-    ("assets/css/style.css", "Style the aurora wish tree and compact layouts"),
-    ("assets/js/app.js", "Aurora Wish tree: mirror, wish lanterns, eco mode"),
+    ("assets/fonts/cormorant-garamond-latin.woff2", "Fonts: Cormorant Garamond regular subset"),
+    ("assets/fonts/cormorant-garamond-italic-latin.woff2", "Fonts: Cormorant Garamond italic subset"),
+    ("assets/fonts/noto-serif-sc-subset.woff2", "Fonts: Noto Serif SC subset for the new copy"),
+    ("assets/fonts/ma-shan-zheng-subset.woff2", "Fonts: Ma Shan Zheng brand subset"),
+    ("assets/css/style.css", "Aurora Wish v3: styles for the new raw-WebGL scene"),
+    ("assets/js/app.js", "Aurora Wish v3: raw WebGL1 tree, clean point sprites, wish postcard"),
     ("globe.html", "Keep the previous snow-globe Christmas page available at /globe.html"),
-    ("index.html", "New home: 极光星愿 · 3D particle Christmas tree over a frozen lake"),
-    ("README.md", "Document the Aurora Wish tree and its reusable origin"),
-    ("THIRD_PARTY_NOTICES.md", "Add third-party notices for three.js and fonts"),
+    ("index.html", "Aurora Wish v3: lighter 3D particle tree with wish postcards"),
+    ("README.md", "Document Aurora Wish v3: clean sprites, performance tiers, wish postcards"),
+    ("THIRD_PARTY_NOTICES.md", "Third-party notices: fonts only (SIL OFL 1.1)"),
+    ("tools/build.py", "Add the parts-to-app build script"),
     ("tools/subset_fonts.py", "Add the font subsetting tool"),
     ("tools/deploy_pages.py", "Add GitHub Pages deployment script"),
     (".nojekyll", "Disable Jekyll for direct static serving"),
 ]
 
-DESCRIPTION = "极光星愿 — a 35,118-particle 3D Christmas tree under the aurora, with a frozen-lake reflection and wish lanterns."
+DESCRIPTION = "极光星愿 · Aurora Wish — a 24,628-particle raw-WebGL Christmas tree over a frozen lake, with wish lanterns, three shape-shifting forms and a wish→postcard generator."
+
+# Files left over from the previous Three.js version of the site.
+OBSOLETE = ["assets/vendor/three.min.js"]
 
 
 def fail(message, response=None):
@@ -103,6 +106,26 @@ def put_file(session, path, content, message):
     fail(f"could not upload {path}", result)
 
 
+def delete_file(session, path, message):
+    url = f"{API}/repos/{OWNER}/{REPO}/contents/{path}"
+    current = session.get(url, params={"ref": BRANCH, "t": str(int(time.time()))}, timeout=30)
+    if current.status_code == 404:
+        print("OBSOLETE already gone", path)
+        return
+    if current.status_code != 200:
+        print("OBSOLETE cleanup skipped", path, current.status_code)
+        return
+    result = session.delete(
+        url,
+        json={"message": message, "sha": current.json()["sha"], "branch": BRANCH},
+        timeout=60,
+    )
+    if result.status_code in (200, 204):
+        print("DELETED obsolete", path)
+    else:
+        print("OBSOLETE cleanup failed", path, result.status_code)
+
+
 token = get_token()
 session = requests.Session()
 session.headers.update(
@@ -110,7 +133,7 @@ session.headers.update(
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "aurora-wish-tree-deploy",
+        "User-Agent": "aurora-wish-v3-deploy",
     }
 )
 
@@ -138,6 +161,9 @@ for relative, message in UPLOADS:
             fail(f"missing local file {source}")
         content = source.read_bytes()
     put_file(session, relative, content, message)
+
+for relative in OBSOLETE:
+    delete_file(session, relative, "Remove obsolete Three.js runtime from the previous version")
 
 updated = session.patch(
     repo_url,
@@ -174,7 +200,7 @@ if build_status != "built":
 print("VERIFYING", PAGE_URL)
 stamp = str(int(time.time()))
 http = requests.Session()
-http.headers["User-Agent"] = "aurora-wish-tree-check"
+http.headers["User-Agent"] = "aurora-wish-v3-check"
 
 
 def fetch(path):
@@ -201,9 +227,9 @@ else:
 checks = [
     ("globe.html", "掌心里的圣诞夜"),
     ("assets/css/style.css", "极光星愿 · 3D 粒子圣诞树"),
-    ("assets/js/app.js", "Aurora Wish"),
+    ("assets/js/app.js", "aurora-wish-tree-wishes-v2"),
     ("README.md", "极光星愿 · Aurora Wish"),
-    ("THIRD_PARTY_NOTICES.md", "three.js r149"),
+    ("THIRD_PARTY_NOTICES.md", "SIL OFL 1.1"),
 ]
 for path, needle in checks:
     r = fetch(path)
@@ -216,12 +242,20 @@ for font in (
     "assets/fonts/cormorant-garamond-italic-latin.woff2",
     "assets/fonts/noto-serif-sc-subset.woff2",
     "assets/fonts/ma-shan-zheng-subset.woff2",
-    "assets/vendor/three.min.js",
 ):
     r = fetch(font)
     print("ASSET", font, r.status_code, len(r.content), "bytes")
     if r.status_code != 200 or len(r.content) < 1000:
         fail(f"asset check failed for {font}")
+
+# The new page must not depend on the old Three.js bundle, and it should be gone.
+home = fetch("")
+if "three.min.js" in home.text:
+    fail("home page still references three.min.js")
+gone = fetch("assets/vendor/three.min.js")
+print("OBSOLETE remote status", gone.status_code)
+if gone.status_code != 404:
+    print("NOTE obsolete vendor file still reachable; not referenced by the new page")
 
 print("SUCCESS", PAGE_URL)
 print("PREVIOUS", PAGE_URL + "globe.html")
