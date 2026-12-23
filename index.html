@@ -3,262 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#02060f">
-  <meta name="description" content="极光星愿圣诞树 —— 由三万五千颗发光粒子构成的可交互 3D 圣诞树，倒映在极光下的冰湖上。旋转视角、点亮极光、写下心愿，让它成为枝头的一盏星灯。">
+  <meta name="theme-color" content="#020814">
   <title>极光星愿 · 3D 粒子圣诞树</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071117'/%3E%3Cpath d='M32 9c2.1 12.3 9.8 20 22 23-12.2 3-19.9 10.7-22 23-2.1-12.3-9.8-20-22-23 12.2-3 19.9-10.7 22-23Z' fill='%23f1cc8d'/%3E%3C/svg%3E">
+  <meta name="description" content="一棵在极光与星河之间生长的粒子圣诞树。点亮它，把心愿挂上枝头，再生成一张带有 jusit 小署名的星愿分享图。">
+  <meta property="og:title" content="极光星愿 · 把心愿，挂上圣诞树。">
+  <meta property="og:description" content="两万五千颗微光，汇成极光下的一棵圣诞树。点亮它，写下心愿，生成一张属于你的星愿卡。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040d1e'/%3E%3Cpath d='M32 8c2 14 8 20 22 24-14 4-20 10-22 24-2-14-8-20-22-24 14-4 20-10 22-24z' fill='%23edc78e'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <!-- Reusable icon set -->
-  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <symbol id="i-sparkle" viewBox="0 0 24 24">
-        <path d="M12 2.3c.72 5.88 3.9 9.05 9.7 9.7-5.8.65-8.98 3.82-9.7 9.7-.72-5.88-3.9-9.05-9.7-9.7 5.8-.65 8.98-3.82 9.7-9.7Z" fill="currentColor"/>
-      </symbol>
-      <symbol id="i-music" viewBox="0 0 24 24">
-        <path d="M9 17.5V5.8l10-2.1v11.6M9 9.2l10-2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="6.3" cy="17.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <circle cx="16.3" cy="15.4" r="2.8" fill="currentColor" opacity=".9"/>
-      </symbol>
-      <symbol id="i-snow" viewBox="0 0 24 24">
-        <path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M12 6.1 9.7 3.8M12 6.1l2.3-2.3M12 17.9l-2.3 2.3M12 17.9l2.3 2.3M6.8 10.1l-3.1-.8M6.8 13.9l-3.1.8M17.2 10.1l3.1-.8M17.2 13.9l3.1.8" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="i-expand" viewBox="0 0 24 24">
-        <path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-collapse" viewBox="0 0 24 24">
-        <path d="M4 9h5V4M20 9h-5V4M15 20v-5h5M9 20v-5H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-arrow-right" viewBox="0 0 24 24">
-        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-close" viewBox="0 0 24 24">
-        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="i-tree" viewBox="0 0 24 24">
-        <path d="m12 3-5.3 6.5h2.8L5.2 15h4.1L12 20l2.7-5h4.1l-4.3-5.5h2.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M12 20v1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="i-star" viewBox="0 0 24 24">
-        <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6L3.2 9.4l6.1-.9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24">
-        <path d="M20.8 5.7a5.3 5.3 0 0 0-7.5 0L12 7l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-7.8a5.3 5.3 0 0 0 0-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-mouse" viewBox="0 0 24 24">
-        <rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M12 7v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="i-touch" viewBox="0 0 24 24">
-        <path d="M9 11V7a2 2 0 1 1 4 0v4m0 0V6a2 2 0 1 1 4 0v5m0 0V8a2 2 0 1 1 4 0v7c0 4-2.7 6.5-6.5 6.5h-1C9 21.5 7 19.5 5.4 16.2l-1-2.1a1.9 1.9 0 0 1 3.2-2.1L9 14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-quote" viewBox="0 0 24 24">
-        <path d="M10 6H5.5C4.1 6 3 7.1 3 8.5v4C3 13.9 4.1 15 5.5 15H8c0 2-1.2 3.1-3 3.5M21 6h-4.5C15.1 6 14 7.1 14 8.5v4c0 1.4 1.1 2.5 2.5 2.5H19c0 2-1.2 3.1-3 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="i-check" viewBox="0 0 24 24">
-        <path d="m5 12.5 4.3 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-    </defs>
-  </svg>
+  <canvas id="scene" aria-label="极光下的 3D 粒子圣诞树。拖动旋转视角，滚轮缩放，点击树身点亮星光。"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <div class="app is-loading" id="app">
-    <!-- Layered night-sky backdrop (CSS) -->
-    <div class="backdrop" aria-hidden="true">
-      <div class="backdrop__base"></div>
-      <div class="backdrop__aurora backdrop__aurora--one"></div>
-      <div class="backdrop__aurora backdrop__aurora--two"></div>
-      <div class="backdrop__aurora backdrop__aurora--three"></div>
-      <div class="backdrop__moon"></div>
-      <div class="backdrop__grain"></div>
-      <div class="backdrop__vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="极光星愿 · 首页">
+      <svg class="brand__star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c1.8 12.4 7.6 18.2 20 20-12.4 1.8-18.2 7.6-20 20-1.8-12.4-7.6-18.2-20-20C16.4 22.2 22.2 16.4 24 4Z" fill="currentColor"/></svg>
+      <span class="brand__name">极光星愿</span>
+      <i class="brand__div" aria-hidden="true"></i>
+      <span class="brand__sub">NOËL</span>
+    </a>
+    <div class="topbar__actions">
+      <div class="top-pill" role="group" aria-label="场景设置">
+        <button class="icon-btn" id="musicBtn" type="button" aria-pressed="false" title="音乐 (M)" aria-label="开关音乐">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm10-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>音乐</span>
+        </button>
+        <button class="icon-btn is-on" id="snowBtn" type="button" aria-pressed="true" title="雪景 (N)" aria-label="开关雪景">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4.5l3 2 3-2M9 19.5l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>雪景</span>
+        </button>
+        <button class="icon-btn" id="fullscreenBtn" type="button" title="全屏 (F)" aria-label="全屏">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>全屏</span>
+        </button>
+      </div>
+      <button class="btn btn--gold btn--wish" id="openWishBtn" type="button"><span aria-hidden="true">✦</span>写下心愿</button>
     </div>
+  </header>
 
-    <!-- WebGL scene -->
-    <canvas class="scene" id="scene" role="img" aria-label="由三万五千颗蓝白微光组成的 3D 圣诞树，倒映在极光下的冰湖上，树顶有一颗闪耀的金色星星"></canvas>
+  <main class="hero" id="hero">
+    <p class="eyebrow"><i aria-hidden="true"></i><span>A WISH UNDER THE AURORA</span><span class="eyebrow__year">2026</span></p>
+    <h1><span>把心愿，</span><span class="grad">挂上圣诞树。</span></h1>
+    <p class="hero__desc">两万五千颗微光，汇成极光下的一棵圣诞树。<br>点亮它，把心愿挂上枝头——再带走一张星愿卡。</p>
+    <div class="hero__actions">
+      <button class="btn btn--gold" id="igniteBtn" type="button"><span aria-hidden="true">✦</span><span id="igniteLabel">点亮圣诞树</span></button>
+      <button class="btn btn--ghost" id="wishHeroBtn" type="button">写下心愿 <span aria-hidden="true">↗</span></button>
+    </div>
+    <blockquote class="ticker" id="wishTicker" aria-live="polite"><span class="ticker__mark" aria-hidden="true">“</span><span id="tickerText"></span><span class="ticker__by" id="tickerBy"></span></blockquote>
+  </main>
 
-    <!-- Wish lanterns pinned to the branches -->
-    <div class="wish-hang" id="wishHang" aria-label="枝头的心愿牌"></div>
+  <div class="hint" id="hint">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span id="hintText">拖动旋转 · 滚轮缩放 · 点击树身点亮</span>
+  </div>
+  <div class="hud-count"><strong id="wishCount">1,286</strong><span>颗心愿星</span></div>
 
-    <!-- Top navigation -->
-    <header class="topbar">
-      <div class="brand" aria-label="极光 NOËL">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-opacity=".28"/><path d="M22 7.5c1.45 8 5.8 12.3 13.5 14.5-7.7 2.2-11.99 6.45-13.5 14.5-1.5-8.05-5.8-12.3-13.5-14.5C16.2 19.8 20.55 15.5 22 7.5Z" fill="currentColor"/></svg>
-        </span>
-        <span class="brand__name">
-          <span class="brand__cn">极光</span>
-          <span class="brand__divider" aria-hidden="true"></span>
-          <span class="brand__en">NOËL</span>
-        </span>
-      </div>
+  <nav class="shape-switch" id="shapeSwitch" aria-label="变换形状">
+    <button type="button" data-shape="0" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 7 9h3l-4 5h3.5L7 20h10l-2.5-6H18l-4-5h3L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>圣诞树
+    </button>
+    <button type="button" data-shape="1" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.8 6.4.7-4.8 4.3 1.4 6.2L12 16.9 6.4 20l1.4-6.2L3 9.5l6.4-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>心愿星
+    </button>
+    <button type="button" data-shape="2" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.5 2.6c0 6.2-8.5 11.7-8.5 11.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>爱心
+    </button>
+  </nav>
 
-      <div class="topbar__right">
-        <div class="utility" role="group" aria-label="场景设置">
-          <button class="utility__btn" id="musicBtn" type="button" aria-pressed="false" aria-label="开启背景音乐" title="背景音乐 (M)">
-            <svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg><span class="utility__label">音乐</span>
-          </button>
-          <button class="utility__btn is-on" id="snowBtn" type="button" aria-pressed="true" aria-label="关闭飘雪" title="飘雪 (N)">
-            <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg><span class="utility__label">雪景</span>
-          </button>
-          <button class="utility__btn" id="fullscreenBtn" type="button" aria-label="进入全屏" title="全屏 (F)">
-            <svg class="icon" aria-hidden="true"><use href="#i-expand" id="fullscreenIconUse"></use></svg><span class="utility__label" id="fullscreenLabel">全屏</span>
-          </button>
-        </div>
-        <button class="wish-cta" id="openWishBtn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
-          <span>写下心愿</span>
-        </button>
-      </div>
-    </header>
+  <div class="wish-hang" id="wishHang" aria-label="枝头的心愿"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Hero copy -->
-    <main class="hero" id="main">
-      <div class="hero__copy">
-        <p class="eyebrow hero__item">
-          <span class="eyebrow__line" aria-hidden="true"></span>
-          <span>A WISH UNDER THE AURORA</span>
-          <span class="eyebrow__year">2026</span>
-        </p>
-        <h1 class="hero__title hero__item">把心愿，<br><span class="hero__title-gold">挂上圣诞树。</span></h1>
-        <p class="hero__desc hero__item">三万五千颗微光，汇成极光下的一棵圣诞树。<br>点亮它，把心愿挂上枝头。</p>
-        <div class="hero__actions hero__item">
-          <button class="btn btn--primary" id="igniteBtn" type="button">
-            <span class="btn__sheen" aria-hidden="true"></span>
-            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
-            <span class="btn__label" id="igniteLabel">点亮圣诞树</span>
-          </button>
-          <button class="btn btn--ghost" id="wishHeroBtn" type="button">
-            <span>写下心愿</span>
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </button>
-        </div>
-        <button class="wish-ticker hero__item" id="wishTicker" type="button" aria-label="打开心愿星海，查看大家的心愿">
-          <svg class="icon" aria-hidden="true"><use href="#i-quote"></use></svg>
-          <span class="wish-ticker__text" id="wishTickerText"></span>
-        </button>
-      </div>
-    </main>
-
-    <!-- Bottom HUD -->
-    <div class="hud">
-      <div class="hud__hint" aria-hidden="true">
-        <span class="hud__hint-desktop"><svg class="icon"><use href="#i-mouse"></use></svg>拖动旋转<i></i>滚轮缩放<i></i>点击树身点亮</span>
-        <span class="hud__hint-touch"><svg class="icon"><use href="#i-touch"></use></svg>单指旋转<i></i>双指缩放<i></i>轻触点亮</span>
-      </div>
-
-      <div class="shape-switch" id="shapeSwitch" role="tablist" aria-label="切换粒子形态">
-        <span class="shape-switch__thumb" id="shapeThumb" aria-hidden="true"></span>
-        <button class="shape-btn is-active" type="button" role="tab" aria-selected="true" data-shape="0">
-          <svg class="icon" aria-hidden="true"><use href="#i-tree"></use></svg><span>圣诞树</span>
-        </button>
-        <button class="shape-btn" type="button" role="tab" aria-selected="false" data-shape="1">
-          <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span>心愿星</span>
-        </button>
-        <button class="shape-btn" type="button" role="tab" aria-selected="false" data-shape="2">
-          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>爱心</span>
-        </button>
-      </div>
-
-      <button class="hud__count" id="openWishWallBtn" type="button" aria-label="打开心愿星海">
-        <span class="hud__count-number" id="wishCount">1,286</span>
-        <span class="hud__count-label">颗心愿星</span>
+  <!-- 写下心愿 -->
+  <div class="overlay" id="wishOverlay" hidden>
+    <section class="modal modal--wish" role="dialog" aria-modal="true" aria-labelledby="wishTitle" tabindex="-1">
+      <button class="modal__close" type="button" data-close aria-label="关闭心愿窗口">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-    </div>
-
-    <!-- Toast notifications -->
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <!-- Wish compose modal -->
-    <div class="overlay" id="wishOverlay" hidden>
-      <div class="overlay__scrim" data-close="wish"></div>
-      <section class="modal wish-modal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
-        <div class="modal__glow" aria-hidden="true"></div>
-        <button class="modal__close" type="button" data-close="wish" aria-label="关闭许愿窗口">
-          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-        </button>
-        <p class="modal__eyebrow"><span></span>MAKE A WISH<span></span></p>
-        <h2 class="modal__title" id="wishTitle">把心愿，挂上树梢</h2>
-        <p class="modal__desc">写下心愿，它会变成枝头的一盏星灯，在极光下为你亮着。</p>
-
-        <form class="wish-form" id="wishForm" novalidate>
-          <label class="field" for="wishName">
-            <span class="field__label">怎么称呼你 <small>选填</small></span>
-            <input class="field__input" id="wishName" name="name" type="text" maxlength="12" placeholder="你的名字或昵称" autocomplete="off" spellcheck="false">
-          </label>
-          <label class="field" for="wishText">
-            <span class="field__label">你的圣诞心愿 <small id="wishCounter">0 / 60</small></span>
-            <textarea class="field__input field__textarea" id="wishText" name="wish" rows="3" maxlength="60" placeholder="愿……" required></textarea>
-          </label>
-          <p class="field__error" id="wishError" role="alert"></p>
-          <button class="btn btn--primary btn--full" id="wishSubmit" type="submit">
-            <span class="btn__sheen" aria-hidden="true"></span>
-            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
-            <span>挂上圣诞树</span>
-          </button>
-        </form>
-
-        <div class="modal__foot">
-          <span>愿你的每一个冬天，都有光。</span>
-          <button class="text-btn" id="openWishWallFromModal" type="button">看看枝头上的心愿 <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
-        </div>
-      </section>
-    </div>
-
-    <!-- Wish wall modal -->
-    <div class="overlay" id="wallOverlay" hidden>
-      <div class="overlay__scrim" data-close="wall"></div>
-      <section class="modal wall-modal" role="dialog" aria-modal="true" aria-labelledby="wallTitle">
-        <div class="modal__glow" aria-hidden="true"></div>
-        <button class="modal__close" type="button" data-close="wall" aria-label="关闭心愿星海">
-          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-        </button>
-        <p class="modal__eyebrow"><span></span>WISH CONSTELLATION<span></span></p>
-        <h2 class="modal__title" id="wallTitle">心愿星海</h2>
-        <p class="modal__desc">已有 <strong id="wallCount">1,286</strong> 颗星，在极光下为心愿而亮。</p>
-        <div class="wish-grid" id="wishGrid"></div>
-        <div class="modal__foot modal__foot--center">
-          <button class="text-btn" id="openWishFromWall" type="button">也许一个心愿 <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
-        </div>
-      </section>
-    </div>
-
-    <!-- Loading screen -->
-    <div class="loader" id="loader" role="status" aria-live="polite">
-      <div class="loader__inner">
-        <div class="loader__star" aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".2"/>
-            <circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 7"/>
-            <path d="M50 16c2.6 19.8 14.2 31.4 34 34-19.8 2.6-31.4 14.2-34 34-2.6-19.8-14.2-31.4-34-34 19.8-2.6 31.4-14.2 34-34Z" fill="currentColor"/>
-          </svg>
-        </div>
-        <p class="loader__eyebrow">AURORA NOËL · 2026</p>
-        <h2 class="loader__title">极光星愿</h2>
-        <div class="loader__bar"><span id="loaderBar"></span></div>
-        <p class="loader__status"><span id="loaderStatus">正在唤醒极光…</span><span id="loaderPct">0%</span></p>
+      <p class="modal__eyebrow">MAKE A WISH</p>
+      <h2 id="wishTitle">把心愿，挂上树梢</h2>
+      <p class="modal__sub">写下心愿，它会变成枝头的一盏星灯，在极光下为你亮着。</p>
+      <form id="wishForm" novalidate>
+        <label class="field">
+          <span class="field__head"><span>怎么称呼你</span><em>选填</em></span>
+          <input id="wishName" type="text" maxlength="12" autocomplete="off" placeholder="你的名字或昵称">
+        </label>
+        <label class="field">
+          <span class="field__head"><span>你的圣诞心愿</span><em id="wishCounter">0 / 60</em></span>
+          <textarea id="wishInput" maxlength="60" placeholder="愿……"></textarea>
+        </label>
+        <p class="field__error" id="wishError" role="alert"></p>
+        <button class="btn btn--gold btn--wide" id="wishSubmit" type="submit"><span aria-hidden="true">✦</span>挂上圣诞树，生成星愿卡</button>
+      </form>
+      <div class="modal__foot">
+        <span>愿你的每一个冬天，都有光。</span>
+        <button class="linklike" id="openWishWallFromModal" type="button">看看枝头的心愿 →</button>
       </div>
-    </div>
-
-    <!-- WebGL unsupported fallback -->
-    <div class="fallback" id="fallback" hidden>
-      <div class="fallback__card">
-        <div class="fallback__star" aria-hidden="true">✦</div>
-        <h2>这棵圣诞树需要一点 WebGL 魔法</h2>
-        <p>请使用新版 Chrome、Edge、Safari 或 Firefox 打开，并确认浏览器的硬件加速已开启。</p>
-        <button class="btn btn--primary" id="fallbackReload" type="button">重新加载</button>
-      </div>
-    </div>
+    </section>
   </div>
 
-  <noscript>
-    <div class="noscript">请开启 JavaScript，让三万五千颗微光汇成一棵圣诞树。</div>
-  </noscript>
+  <!-- 心愿星海 -->
+  <div class="overlay" id="wallOverlay" hidden>
+    <section class="modal modal--wall" role="dialog" aria-modal="true" aria-labelledby="wallTitle" tabindex="-1">
+      <button class="modal__close" type="button" data-close aria-label="关闭心愿星海">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="modal__eyebrow">WISH CONSTELLATION</p>
+      <h2 id="wallTitle">心愿星海</h2>
+      <p class="modal__sub" id="wishWallSub">已有 1,286 颗星，在极光下为心愿而亮。</p>
+      <div class="wish-grid" id="wishGrid"></div>
+      <div class="modal__foot modal__foot--center"><button class="linklike" id="writeFromWall" type="button">也许一个心愿 →</button></div>
+    </section>
+  </div>
 
-  <script src="assets/vendor/three.min.js"></script>
+  <!-- 星愿分享图 -->
+  <div class="overlay" id="shareOverlay" hidden>
+    <section class="modal modal--share" role="dialog" aria-modal="true" aria-labelledby="shareTitle" tabindex="-1">
+      <button class="modal__close" type="button" data-close aria-label="关闭星愿卡">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="share-grid">
+        <div class="share-card"><img id="shareImage" alt="极光星愿 · 写下心愿后生成的星愿分享图" width="1080" height="1440"></div>
+        <div class="share-copy">
+          <p class="modal__eyebrow">YOUR WISH POSTCARD</p>
+          <h2 id="shareTitle">你的星愿卡已生成</h2>
+          <p class="modal__sub">把这张星愿卡存下来，发给牵挂的人。愿今晚的星光，也落在他们身上。</p>
+          <p class="share-wish" id="shareWishText"></p>
+          <div class="share-actions">
+            <a class="btn btn--gold" id="shareDownload" href="#" download="aurora-wish.png"><span aria-hidden="true">↓</span>保存分享图</a>
+            <button class="btn btn--ghost" id="shareClose" type="button">继续许愿</button>
+          </div>
+          <p class="share-note">图片只在本机生成，不会上传。<br><span>手机端也可以长按图片保存。</span></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__star">✦</div>
+    <p class="loader__brand">极光星愿</p>
+    <p class="loader__text" id="loaderText">正在唤醒极光…</p>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <div class="fallback" id="fallback" hidden>
+    <div class="fallback__star">✦</div>
+    <h2>这棵圣诞树需要一点 WebGL 魔法</h2>
+    <p>请使用新版 Chrome、Edge、Safari 或 Firefox 打开，并确认浏览器的硬件加速已开启。</p>
+    <button class="btn btn--gold" id="reloadBtn" type="button">重新加载</button>
+  </div>
+  <noscript><div class="noscript">请开启 JavaScript 来点亮这棵圣诞树。</div></noscript>
+
   <script src="assets/js/app.js"></script>
 </body>
 </html>
