@@ -145,7 +145,7 @@ function syncWishTags() {
 }
 function updateWishTags() {
   if (!wishTags.length) return;
-  const baseOn = state.ready && state.shape < 0.12 && !state.overlay;
+  const baseOn = state.ready && state.engine === 'webgl' && state.shape < 0.12 && !state.overlay;
   const out = [0, 0, 0];
   for (let i = 0; i < wishTags.length; i++) {
     const tag = wishTags[i];
@@ -280,7 +280,7 @@ function updateShapeButtons() {
   for (let i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(Number(btns[i].getAttribute('data-shape')) === state.shapeTarget));
 }
 function setShape(i) {
-  if (state.engine === '2d') { showToast('当前浏览器仅显示静态树景，仍可写下心愿和生成星愿卡。', 2800); return; }
+    if (state.engine === '2d') { showToast('当前为轻量 2D 树景，仍可写下心愿和生成星愿卡。', 2800); return; }
   i = Math.max(0, Math.min(2, i | 0));
   if (i === state.shapeTarget) return;
   state.shapeTarget = i; state.lastInteract = state.time;
@@ -684,6 +684,7 @@ async function boot() {
     const eng = initGL();
     state.engine = eng === 'webgl' ? 'webgl' : '2d';
     state.fallbackPoster = eng !== 'webgl';
+    state.fallbackReason = eng;
     state.quality = 2;
     state.light = state.lightTarget = state.reduced ? 1 : 0.3;
     if (state.reduced) { const l = $('#igniteLabel'); if (l) l.textContent = '星光已点亮'; }
@@ -691,7 +692,9 @@ async function boot() {
     resizeGL();
     if (state.fallbackPoster) {
       const sw = $('#shapeSwitch'); if (sw) sw.style.display = 'none';
-      setHint('当前浏览器显示静态树景 · 写下心愿和生成星愿卡仍可使用');
+      setHint(eng === 'software'
+        ? '检测到浏览器未启用硬件加速，已切换为轻量动态树景 · 开启「图形加速」可体验完整 3D'
+        : '当前浏览器不支持 WebGL，已切换为轻量动态树景 · 写下心愿和生成星愿卡仍可使用');
     }
     updateShapeButtons();
     syncWishUI();
@@ -725,7 +728,8 @@ window.__AURORA__ = {
   },
   getState: function () {
     return {
-      ready: state.ready, engine: state.engine, fallbackPoster: state.fallbackPoster, renderer: glInfo.renderer, vendor: glInfo.vendor,
+      ready: state.ready, engine: state.engine, fallbackPoster: state.fallbackPoster, fallbackReason: state.fallbackReason,
+      fallbackAnimated: !!(fb2d && fb2d.running), fallbackMs: +(state.fb2dMs || 0).toFixed(2), renderer: glInfo.renderer, vendor: glInfo.vendor,
       quality: state.quality, dpr: state.dpr, width: state.width, height: state.height, stacked: state.stacked, compact: state.compact,
       fps: state.fps, frames: state.frames, time: state.time, particles: GEO.total, counts: GEO.counts,
       shape: state.shape, shapeTarget: state.shapeTarget, light: state.light, lightTarget: state.lightTarget,
