@@ -436,6 +436,8 @@ function resizeGL() {
   const pixCap = state.maxPixels * (state.quality >= 2 ? 1 : state.quality === 1 ? 0.74 : 0.52);
   dpr = Math.min(dpr, Math.sqrt(pixCap / (w * h)));
   dpr = Math.max(0.6, dpr);
+  // The lightweight 2D fallback is rasterised on the CPU — keep its canvas modest.
+  if (state.engine === '2d') dpr = Math.min(dpr, w * h < 700000 ? 1.1 : 0.85);
   state.dpr = dpr; view.dpr = dpr; view.cw = Math.max(1, Math.round(w * dpr)); view.ch = Math.max(1, Math.round(h * dpr));
   const cv = $('#scene');
   cv.width = view.cw; cv.height = view.ch; cv.style.width = w + 'px'; cv.style.height = h + 'px';
@@ -443,7 +445,7 @@ function resizeGL() {
   computeFit();
   updateCamera(0);
   if (gl) { gl.viewport(0, 0, view.cw, view.ch); }
-  if (state.engine === '2d' && typeof paintFallbackPoster === 'function' && state.fallbackPoster) paintFallbackPoster();
+  if (state.engine === '2d' && state.fallbackPoster && typeof fb2dSetup === 'function') fb2dSetup();
   if (typeof syncWishTags === 'function') syncWishTags();
   if (state.ready) renderFrame(0);
 }
