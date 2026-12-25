@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041310">
+  <meta name="color-scheme" content="dark">
+  <title>给智涵的圣诞来信 · 来自杨珂</title>
+  <meta name="description" content="雪落了，灯亮了。杨珂给好哥们智涵寄来了一封雪夜圣诞来信，等你拆开。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="给智涵的圣诞来信 · 来自杨珂">
+  <meta property="og:description" content="雪落了，灯亮了。有一份只属于好哥们的圣诞祝福，正等你亲手拆开。">
+  <meta property="og:url" content="https://jusitk.github.io/merry-christmas/card/zhihan/">
+  <meta property="og:site_name" content="圣诞来信 · Christmas Letter">
+  <meta property="og:image" content="https://jusitk.github.io/merry-christmas/card/zhihan/assets/images/share-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="雪夜星愿球里的小木屋与圣诞树，旁边写着：写给智涵的圣诞来信，来自杨珂——你的同学 &amp; 好哥们">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="给智涵的圣诞来信 · 来自杨珂">
+  <meta name="twitter:description" content="雪落了，灯亮了。有一份只属于好哥们的圣诞祝福，正等你亲手拆开。">
+  <meta name="twitter:image" content="https://jusitk.github.io/merry-christmas/card/zhihan/assets/images/share-cover.png">
+  <link rel="canonical" href="https://jusitk.github.io/merry-christmas/card/zhihan/">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preload" as="image" href="assets/images/globe-scene.svg" type="image/svg+xml">
+  <link rel="preload" as="style" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <!-- ── 夜：极光、星子与远处的松林 ───────────────────────────── -->
+  <div class="night" aria-hidden="true">
+    <img class="night__forest" src="assets/images/forest.svg" alt="">
+    <div class="night__vignette"></div>
+    <div class="night__grain"></div>
+  </div>
+  <canvas class="page-snow" id="pageSnow" aria-hidden="true"></canvas>
+
+  <header class="site-head">
+    <a class="brand" href="./" aria-label="圣诞来信 · 回到封面">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+        <path d="M20 5.5c1 8.6 5.9 13.5 14.5 14.5C25.9 21 21 25.9 20 34.5 19 25.9 14.1 21 5.5 20 14.1 19 19 14.1 20 5.5Z" fill="currentColor"/>
+        <circle cx="20" cy="20" r="2.1" fill="#08211c"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__cn">圣诞来信</span>
+        <span class="brand__en">Christmas Letter</span>
+      </span>
+    </a>
+
+    <div class="site-head__right">
+      <span class="head-note" aria-hidden="true">DEC 25 <i>✦</i> 2026</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="打开音乐盒">
+        <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-text">音乐盒</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- ── 雪夜星愿球 ─────────────────────────────────────────── -->
+    <section class="globe-column" aria-label="雪夜星愿球">
+      <div class="globe-stage">
+        <div class="globe-float">
+          <div class="globe" id="globe">
+            <div class="globe__glass">
+              <img class="globe__scene" src="assets/images/globe-scene.svg" width="640" height="640"
+                   alt="雪夜里的星愿球：月亮照着远处雪山，一座亮着暖灯的小木屋、一棵挂满彩灯和礼物的圣诞树，还有戴红围巾的小雪人和三只礼物盒。">
+              <canvas class="globe__snow" id="globeSnow" aria-hidden="true"></canvas>
+              <span class="globe__glint" aria-hidden="true"></span>
+            </div>
+            <img class="globe__base" src="assets/images/globe-base.svg" width="560" height="176" alt="">
+            <button class="globe__tap" id="globeTap" type="button" aria-label="拆开这封圣诞来信"></button>
+          </div>
+        </div>
+        <p class="globe-caption">
+          <span class="globe-caption__line"></span>
+          <span>雪落无声</span><i>✦</i><span>灯火有信</span>
+          <span class="globe-caption__line"></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="letter-column">
+      <!-- ── 封面 ─────────────────────────────────────────────── -->
+      <div class="cover-panel" id="coverPanel">
+        <p class="cover__eyebrow">
+          <span class="cover__to">TO · 智涵</span>
+          <span class="cover__eyebrow-line"></span>
+          <span class="cover__no">NO. 1225</span>
+        </p>
+
+        <h1 class="cover__title" aria-label="写给智涵的圣诞来信">
+          <span class="cover__title-top">
+            <span class="cover__to-cn">写给</span><span class="cover__name">智涵</span>
+          </span>
+          <span class="cover__title-bottom">
+            <span class="cover__de">的</span><span class="cover__letter">圣诞来信</span>
+          </span>
+        </h1>
+
+        <p class="cover__lead">雪落了，灯亮了。<br>有一份只属于好哥们的圣诞祝福，<br class="only-wide">正等你亲手拆开。</p>
+
+        <div class="cover__cta">
+          <button class="btn-gold btn-open" id="openLetter" type="button">
+            <svg class="btn-open__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3.3 6.9 12 13l8.7-6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12 13v6.2" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+            </svg>
+            <span class="btn-open__label">拆开这封圣诞来信</span>
+            <svg class="btn-open__arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="cover__hint"><span aria-hidden="true">✦</span> 轻触拆开 · 里面藏着一整晚的雪与好消息 <span aria-hidden="true">✦</span></p>
+        </div>
+
+        <div class="cover__sender">
+          <span class="sender-seal" aria-hidden="true">珂</span>
+          <div class="cover__sender-text">
+            <span class="sender-label">FROM · 寄信人</span>
+            <p><strong>杨珂</strong><span class="sender-sep" aria-hidden="true"></span><span class="sender-role">你的同学 &amp; 好哥们</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 信纸 ─────────────────────────────────────────────── -->
+      <article class="letter" id="letter" aria-labelledby="letterTitle" aria-hidden="true" inert>
+        <div class="letter__paper">
+          <svg class="letter__sprig" viewBox="0 0 150 104" aria-hidden="true">
+            <g fill="none" stroke-linecap="round">
+              <path d="M146 94C121 80 95 57 72 27" stroke="#3b6553" stroke-width="2.1"/>
+              <path d="M130 81C134 65 141 53 150 45M112 66C113 49 117 35 122 21M96 53C85 45 76 33 69 19" stroke="#416f5c" stroke-width="1.6"/>
+              <path d="M128 78C108 85 85 86 58 80M108 63C92 66 73 62 52 52M87 44C90 31 88 18 81 8M92 77C83 89 71 96 56 99" stroke="#416f5c" stroke-width="1.5"/>
+              <g stroke="#4a7965" stroke-width="1.15" opacity=".92">
+                <path d="M137 87l-8-7m8 7l-2-10m-3 6l-7 4M123 75l-9-7m9 7l-1-11m-3 6l-7 2M110 64l-8-6m8 6l0-10m-3 5l-7 2M99 52l-8-7m8 7l-2-10m-3 5l-6 1"/>
+                <path d="M122 70l6-9m-6 9l9-3m-6-2l3-10M103 58l6-9m-6 9l9-4m-6-1l3-10M86 44l5-9m-5 9l9-4m-6-1l2-9M111 80l1-10m-1 10l7-7m-5 4l3-8M93 83l2-10m-2 10l8-6m-6 3l3-8M74 81l4-9m-4 9l8-5m-6 3l4-8M85 59l6-8m-6 8l9-2m-6 0l4-8"/>
+              </g>
+            </g>
+            <g fill="#b3493d">
+              <circle cx="72" cy="25" r="4.2"/><circle cx="66.5" cy="18.5" r="2.9"/><circle cx="80" cy="9" r="3.7"/>
+              <circle cx="59" cy="79" r="3.8"/><circle cx="52" cy="75" r="2.5"/><circle cx="51" cy="86" r="2.8"/>
+              <circle cx="127" cy="92" r="3.3"/>
+            </g>
+            <g fill="#d7b172">
+              <circle cx="72" cy="25" r="1.2"/><circle cx="80" cy="9" r="1.1"/><circle cx="59" cy="79" r="1.1"/>
+              <path d="M121 33l1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2 4-1.2Z"/>
+              <path d="M39 39l.9 3 3 .9-3 .9-.9 3-.9-3-3-.9 3-.9Z" opacity=".7"/>
+            </g>
+          </svg>
+
+          <div class="letter__meta">
+            <span class="letter__eyebrow">CHRISTMAS LETTER</span>
+            <span class="letter__meta-star" aria-hidden="true">✦</span>
+            <span class="letter__meta-date">DEC. 25 · 2026</span>
+          </div>
+          <div class="letter__rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+          <h2 class="letter__title" id="letterTitle" tabindex="-1">
+            <span class="letter__dear">亲爱的</span><em class="letter__name">智涵</em><span>：</span>
+          </h2>
+
+          <div class="letter__body">
+            <p>圣诞快乐，智涵！又到一年雪落灯明的时候，先把最暖、最响亮的祝福，留给我最铁的好哥们。</p>
+            <p>愿这个冬天，有人问你粥可温；愿新的一年，你想去的地方都有路，想做的事都有回响。烦心事绕道，开心事管够，所有认真许下的愿望，都慢慢成真。</p>
+            <p>同学是缘分，好哥们是自己选的。很开心能和你同窗一场，往后有福一起享，有事随时喊我——<span class="letter__accent">我一直都在。</span></p>
+          </div>
+
+          <p class="letter__wish">愿平安喜乐，万事胜意。</p>
+
+          <div class="letter__closing">
+            <div class="letter__sign">
+              <span class="letter__sign-role">你的同学 &amp; 好哥们</span>
+              <span class="letter__signature">杨珂</span>
+              <span class="letter__sign-date">2026.12.25 · 雪夜</span>
+            </div>
+            <div class="letter__stamp" aria-hidden="true">
+              <svg viewBox="0 0 140 140">
+                <defs>
+                  <path id="stampArc" d="M70 70m-49 0a49 49 0 1 1 98 0a49 49 0 1 1 -98 0"/>
+                </defs>
+                <circle cx="70" cy="70" r="65" fill="none" stroke="currentColor" stroke-width="3.2" opacity=".9"/>
+                <circle cx="70" cy="70" r="59" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2.4 3.2" opacity=".8"/>
+                <circle cx="70" cy="70" r="38" fill="none" stroke="currentColor" stroke-width="1.15" opacity=".8"/>
+                <text class="stamp-ring" font-size="8.2" letter-spacing="1.25" fill="currentColor">
+                  <textPath href="#stampArc" startOffset="0">GOOD BUDDY · 好哥们认证 · 有效期：一辈子 · </textPath>
+                </text>
+                <text class="stamp-big" x="70" y="68" text-anchor="middle" font-size="25" fill="currentColor">好哥们</text>
+                <text class="stamp-small" x="70" y="84" text-anchor="middle" font-size="8.8" letter-spacing="4.5" fill="currentColor">认 证</text>
+                <path d="M64 92l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2Zm14 0l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2Z" fill="currentColor" opacity=".85"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="letter__ps">
+            <span class="letter__ps-tag">P.S.</span>
+            <p>别光顾着开心——趁雪还没停，<button type="button" class="letter__inline-btn" id="psShake">摇一摇雪球</button>，抽支好哥们专属圣诞签。手气不好就再摇一次，反正好运管够。</p>
+          </div>
+        </div>
+
+        <div class="letter__actions">
+          <button class="btn-soft" id="drawFortuneBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 10l.9 2.6L22.5 17l-2.6.9L19 20.5l-.9-2.6-2.6-.9 2.6-.9L19 13ZM5.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" fill="currentColor"/></svg>
+            <span>摇雪球 · 抽支圣诞签</span>
+          </button>
+          <button class="btn-ghost" id="shareBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>复制贺卡链接</span>
+          </button>
+          <button class="btn-ghost" id="foldLetter" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-9ZM4 10l8 5.5L20 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>收起信纸</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span class="site-foot__motto">A little snow, a little light, a wish for you tonight.</span>
+    <span class="site-foot__meta"><span>MERRY CHRISTMAS</span><i aria-hidden="true">✦</i><span>2026</span></span>
+  </footer>
+
+  <!-- ── 好哥们圣诞签 ─────────────────────────────────────────── -->
+  <dialog class="fortune-dialog" id="fortuneDialog" aria-labelledby="fortuneTitle">
+    <div class="fortune" id="fortuneCard">
+      <button class="fortune__close" id="fortuneClose" type="button" aria-label="关闭好运气签">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="fortune__top" aria-hidden="true">
+        <span></span><i>✦</i><span></span>
+      </div>
+      <p class="fortune__eyebrow"><span>GOOD LUCK NOTE</span><span class="fortune__label" id="fortuneLabel">上上签</span></p>
+      <p class="fortune__number" id="fortuneNo">NO. 01 / 06</p>
+      <h2 class="fortune__title" id="fortuneTitle">好事成双</h2>
+      <div class="fortune__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="fortune__text" id="fortuneText"></p>
+      <div class="fortune__from">
+        <span class="fortune__seal" aria-hidden="true">好运办事处</span>
+        <p>杨珂 <span>·</span> 你的同学 &amp; 好哥们</p>
+      </div>
+      <div class="fortune__actions">
+        <button class="btn-ghost-light" id="fortuneAgain" type="button">再摇一支</button>
+        <button class="btn-gold fortune__accept" id="fortuneAccept" type="button">收下好运</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="musicLoop" src="assets/audio/snowfall-music-box.wav" loop preload="none"></audio>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

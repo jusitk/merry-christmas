@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 176" width="560" height="176">
+  <defs>
+    <linearGradient id="brassTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a2914"/><stop offset=".16" stop-color="#9c7238"/>
+      <stop offset=".34" stop-color="#f5dda0"/><stop offset=".48" stop-color="#c7984d"/>
+      <stop offset=".68" stop-color="#7a5528"/><stop offset=".86" stop-color="#c79c56"/>
+      <stop offset="1" stop-color="#493216"/>
+    </linearGradient>
+    <linearGradient id="brassBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2d1e0d"/><stop offset=".13" stop-color="#7d572a"/>
+      <stop offset=".27" stop-color="#d2aa5d"/><stop offset=".4" stop-color="#f6e2a9"/>
+      <stop offset=".52" stop-color="#b88943"/><stop offset=".7" stop-color="#69481f"/>
+      <stop offset=".86" stop-color="#9c733b"/><stop offset="1" stop-color="#2c1c0a"/>
+    </linearGradient>
+    <linearGradient id="brassInset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#563817"/><stop offset=".48" stop-color="#2f1e0b"/><stop offset="1" stop-color="#765127"/>
+    </linearGradient>
+    <radialGradient id="brassGlow" cx=".5" cy="0" r=".85">
+      <stop offset="0" stop-color="#ffe6ab" stop-opacity=".58"/><stop offset=".45" stop-color="#edbb6a" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plateFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c69e57"/><stop offset=".45" stop-color="#aa7f3e"/><stop offset="1" stop-color="#6b4a20"/>
+    </linearGradient>
+    <filter id="blur6" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <ellipse cx="280" cy="160" rx="208" ry="9" fill="#000000" opacity=".25" filter="url(#blur6)"/>
+  <!-- moulded foot -->
+  <path d="M 127 122 C 154 138 213 148 280 148 C 347 148 406 138 433 122 L 448 137 C 413 162 342 170 280 170 C 218 170 147 162 112 137 Z" fill="url(#brassBody)"/>
+  <ellipse cx="280" cy="142" rx="176" ry="13" fill="url(#brassTop)" opacity=".85"/>
+  <!-- main flared pedestal -->
+  <path d="M 54 35 C 63 84 88 117 132 137 C 181 156 379 156 428 137 C 472 117 497 84 506 35 Z" fill="url(#brassBody)"/>
+  <path d="M 54 35 C 63 84 88 117 132 137 C 181 156 379 156 428 137 C 472 117 497 84 506 35 Z" fill="url(#brassGlow)"/>
+  <!-- engraved bands -->
+  <path d="M 70 68 C 150 86 410 86 490 68" fill="none" stroke="#f8e3a6" stroke-width="2" opacity=".5"/>
+  <path d="M 71 73 C 152 92 408 92 489 73" fill="none" stroke="#3a2510" stroke-width="2.4" opacity=".6"/>
+  <path d="M 91 105 C 168 124 392 124 469 105" fill="none" stroke="#f8e3a6" stroke-width="1.7" opacity=".42"/>
+  <path d="M 93 111 C 171 130 391 130 467 111" fill="none" stroke="#3a2510" stroke-width="2.2" opacity=".55"/>
+  <!-- raised nameplate -->
+  <path d="M 156 83 Q 280 99 404 83 L 398 112 Q 280 131 162 112 Z" fill="url(#plateFill)" stroke="#f4db9c" stroke-width="1.8" opacity=".94"/>
+  <path d="M 161 88 Q 280 103 399 88" fill="none" stroke="#5d411b" stroke-width="1.5" opacity=".8"/>
+  <path d="M 164 108 Q 280 126 396 108" fill="none" stroke="#ebcc86" stroke-width="1.2" opacity=".65"/>
+  <!-- top collar -->
+  <ellipse cx="280" cy="33" rx="226" ry="25" fill="#2c1b09"/>
+  <ellipse cx="280" cy="28" rx="226" ry="25" fill="url(#brassTop)"/>
+  <ellipse cx="280" cy="28" rx="199" ry="18" fill="#1d281f"/>
+  <ellipse cx="280" cy="30" rx="195" ry="16.5" fill="url(#brassInset)" opacity=".95"/>
+  <path d="M 60 28 C 112 48 185 51 280 51 C 375 51 448 48 500 28" fill="none" stroke="#ffe6a3" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <!-- filigree diamonds -->
+  <g fill="#f6d58c" opacity=".86">
+    <polygon points="83,91 89,84 95,91 89,98"/><polygon points="471,91 477,84 483,91 477,98"/>
+    <polygon points="114,112 120,105 126,112 120,119"/><polygon points="440,112 446,105 452,112 446,119"/>
+    <circle cx="68" cy="74" r="2.4"/><circle cx="492" cy="74" r="2.4"/>
+    <circle cx="145" cy="136" r="2.3"/><circle cx="415" cy="136" r="2.3"/>
+  </g>
+</svg>
